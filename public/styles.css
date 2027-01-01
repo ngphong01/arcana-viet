@@ -56,203 +56,52 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-/* Sacred Temple Sanctuary Backdrop */
+/* Photorealistic Nocturnal Obsidian Sanctuary Backdrop */
 .cosmos-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(212, 174, 98, 0.14), transparent 72%),
-    radial-gradient(ellipse 90% 60% at 50% 30%, rgba(26, 35, 66, 0.56), transparent 75%),
-    radial-gradient(circle at 6% 78%, rgba(226, 152, 62, 0.14), transparent 32%),
-    radial-gradient(circle at 94% 78%, rgba(226, 152, 62, 0.14), transparent 32%),
-    linear-gradient(180deg, #0b0f1d 0%, #060912 52%, #04060b 100%);
+  background: #05070e;
   overflow: hidden;
 }
 
-.astrolabe-backdrop-svg {
+.sanctuary-photo-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  background: url('./sanctuary-bg.jpg') center bottom / cover no-repeat;
+  filter: contrast(1.04) brightness(0.95);
 }
 
-.sanctuary-altar-props {
+.sanctuary-vignette {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  display: none;
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 42%, rgba(218, 178, 98, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(5, 7, 14, 0.78) 0%, rgba(5, 7, 14, 0.24) 22%, rgba(5, 7, 14, 0.06) 68%, rgba(4, 5, 10, 0.54) 100%);
 }
 
-@media (min-width: 1120px) {
-  .sanctuary-altar-props {
-    display: block;
-  }
-}
-
-.altar-wing {
-  position: fixed;
-  bottom: 22px;
-  display: flex;
-  align-items: flex-end;
-  gap: 20px;
-  opacity: 0.95;
-}
-
-.altar-wing.left {
-  left: 26px;
-}
-
-.altar-wing.right {
-  right: 26px;
-}
-
-.candle-halo {
+.sanctuary-candle-glow {
   position: absolute;
-  width: 360px;
-  height: 340px;
-  bottom: 10px;
-  left: -80px;
+  width: 24vw;
+  height: 24vw;
+  bottom: 12vh;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(248, 190, 88, 0.28), rgba(212, 146, 56, 0.08) 52%, transparent 74%);
-  filter: blur(14px);
+  background: radial-gradient(circle, rgba(255, 198, 94, 0.16), rgba(218, 138, 42, 0.04) 55%, transparent 74%);
+  filter: blur(20px);
+  animation: candleAuraPulse 3.4s ease-in-out infinite alternate;
 }
 
-.candle-stick {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+.sanctuary-candle-glow.left { left: 2vw; }
+.sanctuary-candle-glow.right { right: 2vw; animation-delay: -1.6s; }
 
-.candle-flame {
-  width: 12px;
-  height: 24px;
-  margin-bottom: -3px;
-  border-radius: 50% 50% 45% 45%;
-  background: radial-gradient(circle at 50% 65%, #fffce8 0%, #ffd278 46%, #dc7826 92%, transparent 100%);
-  box-shadow: 0 0 24px rgba(255, 206, 108, 0.92), 0 0 48px rgba(236, 152, 54, 0.52);
-  animation: candleFlicker 2.8s ease-in-out infinite alternate;
-  transform-origin: center bottom;
-}
-
-.candle-flame.small {
-  width: 9px;
-  height: 17px;
-}
-
-.candle-body {
-  width: 24px;
-  height: 124px;
-  border-radius: 5px 5px 2px 2px;
-  background: linear-gradient(180deg, #f5ebd4 0%, #cbb996 58%, #837258 100%);
-  box-shadow: inset -5px 0 9px rgba(0, 0, 0, 0.48), 0 0 18px rgba(248, 192, 92, 0.14);
-}
-
-.candle-stick.mid .candle-body {
-  width: 21px;
-  height: 86px;
-}
-
-.brass-base {
-  width: 38px;
-  height: 30px;
-  margin-top: -1px;
-  clip-path: polygon(28% 0%, 72% 0%, 62% 52%, 100% 100%, 0% 100%, 38% 52%);
-  background: linear-gradient(90deg, #543e1b, #d2a95c 50%, #443114);
-}
-
-.votive-cup {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.votive-body {
-  width: 34px;
-  height: 32px;
-  border-radius: 5px 5px 11px 11px;
-  background: radial-gradient(circle at 50% 25%, rgba(255, 212, 134, 0.72), rgba(110, 72, 28, 0.78));
-  border: 1px solid rgba(212, 174, 98, 0.45);
-}
-
-.incense-vessel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.incense-stick {
-  width: 2.5px;
-  height: 44px;
-  background: linear-gradient(180deg, #ffba78 0%, #866341 22%, #4d3826 100%);
-  transform: rotate(-16deg);
-  margin-bottom: -5px;
-}
-
-.brass-bowl {
-  width: 44px;
-  height: 22px;
-  border-radius: 5px 5px 22px 22px;
-  background: linear-gradient(90deg, #4b391b, #c59c4f 45%, #55401e);
-  border-top: 1px solid rgba(244, 210, 134, 0.5);
-}
-
-.incense-smoke {
-  position: absolute;
-  bottom: 44px;
-  width: 18px;
-  height: 82px;
-  border-left: 1.5px solid rgba(226, 224, 232, 0.28);
-  border-radius: 50%;
-  filter: blur(1.2px);
-  animation: smokeRise 5.6s ease-in-out infinite;
-}
-
-.incense-smoke.s2 {
-  left: 6px;
-  animation-delay: -2.4s;
-  border-left-color: rgba(212, 174, 98, 0.2);
-}
-
-.altar-wood-ledge {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 30px;
-  background: linear-gradient(180deg, rgba(22, 15, 11, 0), rgba(16, 11, 8, 0.85) 55%, #0c0806 100%);
-  border-top: 1px solid rgba(212, 174, 98, 0.14);
-}
-
-@keyframes candleFlicker {
-  0%, 100% { transform: scaleY(1) skewX(-1deg); opacity: 0.94; }
-  45% { transform: scaleY(1.08) skewX(2deg); opacity: 1; }
-  75% { transform: scaleY(0.95) skewX(-2deg); opacity: 0.88; }
-}
-
-@keyframes smokeRise {
-  0% { transform: translateY(10px) scaleX(0.9); opacity: 0; }
-  25% { opacity: 0.45; }
-  65% { transform: translateY(-28px) translateX(8px) scaleX(1.25); opacity: 0.28; }
-  100% { transform: translateY(-62px) translateX(-4px) scaleX(1.5); opacity: 0; }
+@keyframes candleAuraPulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .candle-flame, .incense-smoke { animation: none; }
-}
-
-.milkyway-band {
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(ellipse 75% 24% at 48% 46%, rgba(218, 182, 108, 0.12), rgba(74, 94, 152, 0.08) 48%, transparent 76%);
-  transform: rotate(-8deg);
-  filter: blur(18px);
+  .sanctuary-candle-glow { animation: none; }
 }
 
 #cosmosCanvas {
@@ -449,18 +298,25 @@ button, input, select, textarea {
   display: block;
 }
 
-/* Centered Sanctuary Smoked-Obsidian Altar Capsule (Compact Concept Proportions) */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Minimal 2-Row Smoked-Obsidian Question Capsule */
 .ritual-controls {
   position: relative;
-  max-width: 780px;
-  margin: 2px auto 6px;
-  background: linear-gradient(180deg, rgba(16, 20, 34, 0.88), rgba(10, 13, 24, 0.92));
-  backdrop-filter: blur(12px);
+  max-width: 580px;
+  margin: 6px auto 8px;
+  background: rgba(13, 17, 29, 0.78);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(212, 174, 98, 0.34);
   border-radius: 14px;
-  padding: 10px 14px 9px;
+  padding: 10px 14px;
   box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.56),
+    0 18px 42px rgba(0, 0, 0, 0.62),
     inset 0 1px 0 rgba(244, 214, 146, 0.16);
 }
 
@@ -470,20 +326,17 @@ button, input, select, textarea {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
+  font-size: 9px;
   color: var(--brass);
-  text-shadow: 0 0 8px rgba(212, 174, 98, 0.65);
+  text-shadow: 0 0 8px rgba(212, 174, 98, 0.7);
   pointer-events: none;
 }
 
-.ritual-controls::before { top: -8px; }
-.ritual-controls::after { bottom: -8px; }
+.ritual-controls::before { top: -7px; }
+.ritual-controls::after { bottom: -7px; }
 
 .ritual-top-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 8px;
-  align-items: center;
+  display: block;
 }
 
 .question-field-wrap {
@@ -508,27 +361,55 @@ button, input, select, textarea {
   font-size: 13.5px;
 }
 
-.ritual-top-row select {
-  padding: 8px 10px;
-  font-size: 12.5px;
-}
-
 .ritual-mid-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-top: 8px;
   flex-wrap: wrap;
 }
 
-.ritual-foot-row {
+.ritual-topics-compact {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 5px;
   flex-wrap: wrap;
+}
+
+.ritual-controls:not(.is-expanded) #topicPills .topic-pill:nth-child(n+4):not(.is-active) {
+  display: none;
+}
+
+.ritual-mid-row select {
+  width: auto;
+  min-width: 158px;
+  max-width: 210px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.75);
+}
+
+.ritual-options-drawer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 174, 98, 0.18);
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-switches-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.options-drawer-btn.is-active {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+  background: rgba(212, 174, 98, 0.16);
 }
 
 .ritual-meta-hints {
@@ -801,9 +682,9 @@ input:focus, select:focus {
 /* 60fps Centered Golden Horizon Fan Deck */
 .fan-tray {
   position: relative;
-  max-width: 960px;
-  margin: 0 auto -22px;
-  padding-top: 2px;
+  max-width: 780px;
+  margin: 6px auto -18px;
+  padding-top: 4px;
 }
 
 .fan-horizon-rim {
@@ -892,7 +773,7 @@ input:focus, select:focus {
 .deck-fan {
   position: relative;
   width: 100%;
-  height: 172px;
+  height: 176px;
   overflow: visible;
   user-select: none;
   z-index: 2;
@@ -903,13 +784,13 @@ input:focus, select:focus {
 .fan-card {
   position: absolute;
   left: 0;
-  top: 16px;
-  width: 60px;
-  height: 98px;
+  top: 12px;
+  width: 68px;
+  height: 112px;
   padding: 0;
-  border: 1px solid rgba(212, 174, 98, 0.48);
+  border: 1px solid rgba(231, 207, 152, 0.56);
   border-radius: 6px;
-  background: #0d1222;
+  background: #140f0c;
   cursor: pointer;
   overflow: hidden;
   transform-origin: center bottom;
@@ -981,13 +862,14 @@ input:focus, select:focus {
   filter: drop-shadow(0 0 12px rgba(244, 206, 120, 0.35));
 }
 
-/* 3D Perspective Sacred Velvet Altar Mat */
+/* 3D Perspective Sacred Velvet Altar Mat resting on wooden table */
 .velvet-mat {
   position: relative;
   z-index: 3;
-  max-width: 820px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 18px 24px 20px;
+  padding: 20px 28px 22px;
+  perspective: 1050px;
 }
 
 .velvet-surface {
@@ -995,18 +877,17 @@ input:focus, select:focus {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  border-radius: 16px;
+  border-radius: 14px;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(30, 42, 82, 0.96), rgba(10, 14, 30, 0.99)),
+    radial-gradient(ellipse at 50% 42%, rgba(28, 40, 82, 0.92), rgba(10, 14, 30, 0.97)),
     repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 4px);
-  border: 1.5px solid rgba(212, 174, 98, 0.5);
+  border: 1.5px solid rgba(212, 174, 98, 0.55);
   box-shadow:
-    inset 0 0 56px rgba(0, 0, 0, 0.62),
-    0 26px 60px rgba(0, 0, 0, 0.84),
-    0 8px 0 rgba(30, 21, 14, 0.88),
-    0 0 48px rgba(212, 174, 98, 0.12);
-  transform: perspective(1050px) rotateX(13deg);
-  transform-origin: 50% 8%;
+    inset 0 0 56px rgba(0, 0, 0, 0.65),
+    0 24px 48px rgba(0, 0, 0, 0.88),
+    0 0 42px rgba(212, 174, 98, 0.14);
+  transform: rotateX(18deg);
+  transform-origin: 50% 10%;
 }
 
 .velvet-filigree-svg {
@@ -1019,9 +900,11 @@ input:focus, select:focus {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 20px 22px;
+  gap: 20px 24px;
   justify-items: center;
   align-items: start;
+  transform: rotateX(10deg);
+  transform-origin: 50% 10%;
 }
 
 .spread-board[data-spread="one-card"],
@@ -2114,8 +1997,11 @@ input:focus, select:focus {
 @media (max-width: 700px) {
   .parlor-shell { padding: 12px 12px 42px; }
   .topbar { gap: 10px; }
+  .topbar-right { width: 100%; justify-content: space-between; }
   .main-nav { order: 3; width: 100%; padding-top: 4px; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
-  .nav-btn { font-size: 12px; gap: 4px; padding: 6px 0; }
+  .nav-btn { font-size: 12px; gap: 4px; padding: 6px 10px; }
+  .ritual-controls { max-width: 100%; }
+  .spread-board { transform: none; }
   .ritual-top-row { grid-template-columns: 1fr; }
   .ritual-mid-row { gap: 8px; }
   .quick-prompts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }

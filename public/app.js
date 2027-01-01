@@ -54,6 +54,9 @@ const el = {
   cosmosCanvas: document.getElementById('cosmosCanvas'),
   navBtns: document.querySelectorAll('.nav-btn[data-tab]'),
   tabPanels: document.querySelectorAll('.tab-panel'),
+  ritualControls: document.getElementById('ritualControls'),
+  toggleOptionsDrawerBtn: document.getElementById('toggleOptionsDrawerBtn'),
+  ritualOptionsDrawer: document.getElementById('ritualOptionsDrawer'),
   topicPills: document.getElementById('topicPills'),
   questionInput: document.getElementById('questionInput'),
   quickPrompts: document.getElementById('quickPrompts'),
@@ -781,19 +784,19 @@ function layoutFanDeck() {
     return;
   }
 
-  const containerWidth = Math.max(320, el.deckFan.clientWidth || 960);
-  const cardWidth = containerWidth < 860 ? 54 : 60;
-  const sideMargin = 14;
+  const containerWidth = Math.max(320, el.deckFan.clientWidth || 780);
+  const cardWidth = containerWidth < 860 ? 58 : 68;
+  const sideMargin = 16;
   const usableSpan = Math.max(200, containerWidth - cardWidth - sideMargin * 2);
   const total = state.fanButtons.length;
-  const maxAngle = containerWidth < 860 ? 17 : 21;
+  const maxAngle = containerWidth < 860 ? 18 : 22;
 
   for (const entry of state.fanButtons) {
     const { btn, index } = entry;
     const t = total > 1 ? index / (total - 1) : 0.5;
     const norm = t * 2 - 1;
     const x = sideMargin + t * usableSpan;
-    const y = norm * norm * 38 + 4;
+    const y = norm * norm * 42 + 4;
     const angle = norm * maxAngle;
 
     btn.style.width = `${cardWidth}px`;
@@ -1783,6 +1786,16 @@ async function openShareModal() {
 }
 
 function bindEvents() {
+  if (el.toggleOptionsDrawerBtn && el.ritualOptionsDrawer && el.ritualControls) {
+    el.toggleOptionsDrawerBtn.addEventListener('click', () => {
+      const opening = el.ritualOptionsDrawer.classList.contains('hidden');
+      el.ritualOptionsDrawer.classList.toggle('hidden', !opening);
+      el.ritualControls.classList.toggle('is-expanded', opening);
+      el.toggleOptionsDrawerBtn.classList.toggle('is-active', opening);
+      el.toggleOptionsDrawerBtn.textContent = opening ? 'Thu gọn ▴' : 'Tuỳ chọn ▾';
+    });
+  }
+
   el.spreadSelect.addEventListener('change', () => {
     state.selectedSpreadId = el.spreadSelect.value;
     updateSpreadGuide();
