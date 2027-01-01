@@ -36,6 +36,7 @@ const state = {
   allowReversed: true,
   profileEnabled: false,
   soundEnabled: true,
+  ambientEnabled: true,
   isShuffling: false,
   shuffledDeck: [],
   fanButtons: [],
@@ -121,6 +122,7 @@ const el = {
   aiStatusDot: document.getElementById('aiStatusDot'),
   aiModeLabel: document.getElementById('aiModeLabel'),
   soundToggleBtn: document.getElementById('soundToggleBtn'),
+  ambientToggleBtn: document.getElementById('ambientToggleBtn'),
   openShareModalBtn: document.getElementById('openShareModalBtn'),
   shareModal: document.getElementById('shareModal'),
   closeShareModal: document.getElementById('closeShareModal'),
@@ -130,6 +132,130 @@ const el = {
 let audioCtx = null;
 let noiseBuffer = null;
 let lastSweepSoundMs = 0;
+let ambientNodes = null;
+let ambientBellTimer = null;
+
+function startAmbientMusic() {
+  if (!state.ambientEnabled || ambientNodes) return;
+  try {
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state === 'suspended') return;
+
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.085, now + 2.2);
+
+    const lowpass = ctx.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.setValueAtTime(290, now);
+    lowpass.Q.setValueAtTime(1.4, now);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(0.075, now);
+    lfoGain.gain.setValueAtTime(135, now);
+    lfo.connect(lfoGain);
+    lfoGain.connect(lowpass.frequency);
+    lfo.start(now);
+
+    lowpass.connect(master);
+    master.connect(ctx.destination);
+
+    // Dark D-Aeolian harmonic pad + slow detuned shimmer
+    const freqs = [
+      { f: 73.42, type: 'triangle', g: 0.48 },
+      { f: 110.0, type: 'sine', g: 0.34 },
+      { f: 146.83, type: 'sine', g: 0.22 },
+      { f: 147.25, type: 'sine', g: 0.18 },
+      { f: 174.61, type: 'sine', g: 0.14 }
+    ];
+    const oscList = freqs.map((item) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = item.type;
+      osc.frequency.setValueAtTime(item.f, now);
+      g.gain.setValueAtTime(item.g, now);
+      osc.connect(g);
+      g.connect(lowpass);
+      osc.start(now);
+      return osc;
+    });
+
+    // Echo circuit for sporadic Tibetan singing-bowl chimes
+    const bellDelay = ctx.createDelay(1.0);
+    bellDelay.delayTime.setValueAtTime(0.44, now);
+    const bellFeedback = ctx.createGain();
+    bellFeedback.gain.setValueAtTime(0.36, now);
+    const bellEchoFilter = ctx.createBiquadFilter();
+    bellEchoFilter.type = 'lowpass';
+    bellEchoFilter.frequency.setValueAtTime(1350, now);
+    bellDelay.connect(bellEchoFilter);
+    bellEchoFilter.connect(bellFeedback);
+    bellFeedback.connect(bellDelay);
+    bellEchoFilter.connect(master);
+
+    const mysticScale = [293.66, 329.63, 349.23, 440.0, 466.16, 523.25, 659.25];
+    const triggerMysticBell = () => {
+      if (!ambientNodes || !state.ambientEnabled || ctx.state === 'suspended') return;
+      const t = ctx.currentTime;
+      const note = mysticScale[Math.floor(Math.random() * mysticScale.length)];
+      const bell = ctx.createOscillator();
+      const shimmer = ctx.createOscillator();
+      const env = ctx.createGain();
+
+      bell.type = 'sine';
+      bell.frequency.setValueAtTime(note, t);
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(note * 2.003, t);
+
+      const shimmerGain = ctx.createGain();
+      shimmerGain.gain.setValueAtTime(0.22, t);
+      shimmer.connect(shimmerGain);
+      shimmerGain.connect(env);
+      bell.connect(env);
+
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.11, t + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 3.4);
+
+      env.connect(master);
+      env.connect(bellDelay);
+      bell.start(t);
+      shimmer.start(t);
+      bell.stop(t + 3.5);
+      shimmer.stop(t + 3.5);
+
+      ambientBellTimer = setTimeout(triggerMysticBell, 3200 + Math.random() * 2800);
+    };
+
+    ambientNodes = { ctx, master, lfo, oscList };
+    ambientBellTimer = setTimeout(triggerMysticBell, 1200);
+  } catch {}
+}
+
+function stopAmbientMusic() {
+  if (ambientBellTimer) {
+    clearTimeout(ambientBellTimer);
+    ambientBellTimer = null;
+  }
+  if (!ambientNodes) return;
+  try {
+    const { ctx, master, lfo, oscList } = ambientNodes;
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    setTimeout(() => {
+      try {
+        lfo.stop();
+        oscList.forEach((o) => o.stop());
+      } catch {}
+    }, 520);
+  } catch {}
+  ambientNodes = null;
+}
 
 function ensureAudioContext() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -189,8 +315,14 @@ function triggerPaperBrush(ctx, startTime, { freq = 2400, q = 1.5, duration = 0.
 
 function bindFirstGestureAudioUnlock() {
   const unlock = () => {
-    if (audioCtx && audioCtx.state === 'running') return;
-    ensureAudioContext();
+    const ctx = ensureAudioContext();
+    if (ctx && state.ambientEnabled && !ambientNodes) {
+      if (ctx.state === 'running') {
+        startAmbientMusic();
+      } else {
+        ctx.resume().then(() => startAmbientMusic()).catch(() => {});
+      }
+    }
   };
   ['pointerdown', 'mousedown', 'touchend', 'click', 'keydown'].forEach((evt) => {
     window.addEventListener(evt, unlock, { capture: true, passive: true });
@@ -1193,7 +1325,7 @@ function renderReadingResult(reading, entryId = null) {
     </div>
 
     <div class="reflection-box">
-      <span class="part-eyebrow">CÂU HỎI TỰ VẤN DÀNH CHO BẠN</span>
+      <span class="part-eyebrow">GỢI Ý SUY NGẪM &amp; GHI CHÚ NGHIỆM LẠI</span>
       <p class="reflection-prompt-text">"${escapeHtml(reflectionPrompt)}"</p>
       <textarea id="readingReflectionInput" placeholder="Viết nhanh suy nghĩ hoặc cảm nhận của bạn lúc này để lưu cùng Nhật ký nghiệm lại...">${escapeHtml(savedNoteVal)}</textarea>
       <div class="reflection-actions">
@@ -1851,6 +1983,19 @@ function bindEvents() {
     el.soundToggleBtn.classList.toggle('is-active', state.soundEnabled);
     if (state.soundEnabled) playCardTone('pick');
   });
+
+  if (el.ambientToggleBtn) {
+    el.ambientToggleBtn.addEventListener('click', () => {
+      state.ambientEnabled = !state.ambientEnabled;
+      el.ambientToggleBtn.classList.toggle('is-active', state.ambientEnabled);
+      if (state.ambientEnabled) {
+        const ctx = ensureAudioContext();
+        if (ctx) ctx.resume().then(() => startAmbientMusic()).catch(() => {});
+      } else {
+        stopAmbientMusic();
+      }
+    });
+  }
 
   el.shuffleDeckBtn.addEventListener('click', () => shuffleNewDeck({ animate: true }));
   if (el.dailyCardBtn) {
