@@ -1,0 +1,12 @@
+{
+  "name": "arcana-viet-tarot",
+  "version": "1.0.0",
+  "description": "Ung dung xem boi Tarot 78 la chuan Rider-Waite voi cong cu luan giai ngu canh va nhat ky trai bai.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/tarot.test.js",
+    "build:pages": "node scripts/build-pages.mjs"
+  }
+}

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060811" />
+  <title>Arcana Việt · Đài Trải Bài Tarot Ngân Hà 78 Lá</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0d14' stroke='%23d4ae62' stroke-width='2'/%3E%3Cpath d='M16 5 L18.5 13.5 L27 16 L18.5 18.5 L16 27 L13.5 18.5 L5 16 L13.5 13.5 Z' fill='%23d4ae62'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Nền Đền Thờ Tâm Linh + Astrolabe + Nến Trầm + Canvas sao 60fps -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="milkyway-band"></div>
+    <canvas id="cosmosCanvas"></canvas>
+
+    <!-- Hình học linh thiêng Astrolabe nền hậu cảnh -->
+    <svg class="astrolabe-backdrop-svg" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="altarWarmGlow" cx="50%" cy="56%" r="52%">
+          <stop offset="0%" stop-color="#e3b862" stop-opacity="0.2" />
+          <stop offset="48%" stop-color="#9e7432" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#060811" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="820" fill="url(#altarWarmGlow)" />
+      <g transform="translate(600 390)" stroke="#d4ae62" fill="none" stroke-opacity="0.22">
+        <circle r="335" stroke-width="0.9" />
+        <circle r="312" stroke-width="0.7" stroke-dasharray="3 6" />
+        <circle r="245" stroke-width="0.85" />
+        <circle r="190" stroke-width="0.65" stroke-dasharray="2 8" />
+        <circle r="128" stroke-width="0.7" />
+        <line x1="-380" y1="0" x2="380" y2="0" stroke-width="0.6" stroke-opacity="0.16" />
+        <line x1="0" y1="-360" x2="0" y2="360" stroke-width="0.6" stroke-opacity="0.16" />
+        <line x1="-255" y1="-255" x2="255" y2="255" stroke-width="0.55" stroke-opacity="0.14" />
+        <line x1="255" y1="-255" x2="-255" y2="255" stroke-width="0.55" stroke-opacity="0.14" />
+        <!-- Trang khuyen hai ben -->
+        <path d="M -292 -28 A 24 24 0 1 0 -292 28 A 18 24 0 1 1 -292 -28 Z" fill="#d4ae62" fill-opacity="0.18" />
+        <path d="M 292 -28 A 24 24 0 1 1 292 28 A 18 24 0 1 0 292 -28 Z" fill="#d4ae62" fill-opacity="0.18" />
+        <!-- Sao 4 canh tren duoi -->
+        <path d="M 0 -266 L 4 -249 L 20 -245 L 4 -241 L 0 -224 L -4 -241 L -20 -245 L -4 -249 Z" fill="#f3d692" fill-opacity="0.28" />
+      </g>
+    </svg>
+
+    <!-- Trụ nến sáp & Lư trầm hương hai bên điện thờ (desktop) -->
+    <div class="sanctuary-altar-props">
+      <div class="altar-wing left">
+        <div class="candle-halo"></div>
+        <div class="candle-stick tall"><span class="candle-flame"></span><span class="candle-body"></span><span class="brass-base"></span></div>
+        <div class="candle-stick mid"><span class="candle-flame"></span><span class="candle-body"></span><span class="brass-base"></span></div>
+        <div class="votive-cup"><span class="candle-flame small"></span><span class="votive-body"></span></div>
+      </div>
+      <div class="altar-wing right">
+        <div class="candle-halo"></div>
+        <div class="incense-vessel">
+          <span class="incense-smoke s1"></span>
+          <span class="incense-smoke s2"></span>
+          <span class="incense-stick"></span>
+          <span class="brass-bowl"></span>
+        </div>
+        <div class="candle-stick mid"><span class="candle-flame"></span><span class="candle-body"></span><span class="brass-base"></span></div>
+        <div class="candle-stick tall"><span class="candle-flame"></span><span class="candle-body"></span><span class="brass-base"></span></div>
+      </div>
+      <div class="altar-wood-ledge"></div>
+    </div>
+  </div>
+
+  <!-- Dùng chung 1 symbol mặt sau cho toàn bộ 78 lá -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <pattern id="plaidBackPat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="14" stroke="#d4ae62" stroke-width="0.45" stroke-opacity="0.22" />
+        <line x1="0" y1="0" x2="14" y2="0" stroke="#d4ae62" stroke-width="0.45" stroke-opacity="0.22" />
+      </pattern>
+      <radialGradient id="backCenterGlow" cx="50%" cy="50%" r="58%">
+        <stop offset="0%" stop-color="#222a47" />
+        <stop offset="100%" stop-color="#0d1120" />
+      </radialGradient>
+      <symbol id="card-back-symbol" viewBox="0 0 200 320">
+        <rect width="200" height="320" rx="10" fill="url(#backCenterGlow)" />
+        <rect x="7" y="7" width="186" height="306" rx="7" fill="url(#plaidBackPat)" stroke="#d4ae62" stroke-width="1.35" />
+        <rect x="14" y="14" width="172" height="292" rx="4" fill="none" stroke="#d4ae62" stroke-width="0.7" stroke-opacity="0.6" />
+        <g stroke="#e0be78" fill="none" stroke-opacity="0.9">
+          <circle cx="100" cy="160" r="48" stroke-width="1.15" fill="#101526" fill-opacity="0.85" />
+          <circle cx="100" cy="160" r="35" stroke-width="0.75" stroke-dasharray="2.5 3" />
+          <path d="M100 112 L108 152 L148 160 L108 168 L100 208 L92 168 L52 160 L92 152 Z" fill="#d4ae62" fill-opacity="0.24" stroke-width="0.95" />
+          <path d="M108 140 A22 22 0 1 0 108 180 A16 22 0 1 1 108 140 Z" fill="#e0be78" fill-opacity="0.7" />
+          <path d="M100 50 L104 66 L118 70 L104 74 L100 90 L96 74 L82 70 L96 66 Z" fill="#d4ae62" fill-opacity="0.55" />
+          <path d="M100 230 L104 246 L118 250 L104 254 L100 270 L96 254 L82 250 L96 246 Z" fill="#d4ae62" fill-opacity="0.55" />
+        </g>
+        <circle cx="24" cy="24" r="2.5" fill="#d4ae62" fill-opacity="0.75" />
+        <circle cx="176" cy="24" r="2.5" fill="#d4ae62" fill-opacity="0.75" />
+        <circle cx="24" cy="296" r="2.5" fill="#d4ae62" fill-opacity="0.75" />
+        <circle cx="176" cy="296" r="2.5" fill="#d4ae62" fill-opacity="0.75" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="parlor-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.85" />
+            <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2.5" stroke-opacity="0.55" />
+            <path d="M7 18 C11 12.5 25 12.5 29 18 C25 23.5 11 23.5 7 18 Z" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="18" cy="18" r="3.2" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Arcana Việt</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn is-active" data-tab="reading" type="button">Bàn trải bài</button>
+        <button class="nav-btn" data-tab="library" type="button">78 Lá bài</button>
+        <button class="nav-btn" data-tab="journal" type="button">Nhật ký <span id="journalCount" class="count-pill">0</span></button>
+        <button class="nav-btn" data-tab="engine" type="button">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiModeLabel">Bộ giải nội bộ</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="topProfileBtn" class="pill-action-btn" type="button">Hồ sơ bản mệnh</button>
+        <button id="openShareModalBtn" class="icon-btn" type="button" title="Link mở trên điện thoại / mạng ngoài" aria-label="Chia sẻ link">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="15" cy="4.5" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="15.5" r="2.2"/>
+            <line x1="7" y1="8.9" x2="13" y2="5.6"/><line x1="7" y1="11.1" x2="13" y2="14.4"/>
+          </svg>
+        </button>
+        <button id="soundToggleBtn" class="icon-btn is-active" type="button" title="Bật/tắt âm thanh lật bài" aria-label="Âm thanh">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="3,7.5 7,7.5 11.5,4 11.5,16 7,12.5 3,12.5" stroke-linejoin="round" />
+            <path d="M14.5 7 C15.8 8.3 15.8 11.7 14.5 13" stroke-linecap="round" />
+            <path d="M16.8 5 C19 7.5 19 12.5 16.8 15" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="avatarProfileBtn" class="avatar-pill-btn" type="button" title="Hồ sơ cá nhân">AV</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- TAB 1: BAN TRAI BAI NGAN HA -->
+      <section id="tab-reading" class="tab-panel is-active">
+        <!-- KHAY CAU HOI KINH KHOI NHO GON GIUA DEN THO -->
+        <div class="ritual-controls">
+          <div class="ritual-top-row">
+            <div class="question-field-wrap">
+              <span class="question-compass-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <circle cx="10" cy="10" r="7" />
+                  <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+                  <path d="M10 1 V4 M10 16 V19 M1 10 H4 M16 10 H19" />
+                </svg>
+              </span>
+              <input type="text" id="questionInput" aria-label="Câu hỏi tâm linh" placeholder="Đặt câu hỏi tâm linh hoặc điều bạn đang băn khoăn..." />
+            </div>
+            <select id="spreadSelect" aria-label="Chọn kiểu trải bài"></select>
+          </div>
+
+          <div class="ritual-mid-row">
+            <div id="topicPills" class="topic-strip"></div>
+            <div class="switch-row">
+              <label class="switch-pill">
+                <input type="checkbox" id="allowReversedToggle" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span>Lá ngược</span>
+              </label>
+              <label class="switch-pill">
+                <input type="checkbox" id="toggleProfileSwitch" />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span>Bản mệnh</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ritual-foot-row">
+            <div class="quick-prompts" id="quickPrompts"></div>
+            <div class="ritual-meta-hints">
+              <p id="spreadDesc" class="spread-desc-inline"></p>
+              <p id="activeProfileSummaryLine" class="active-profile-line hidden"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAN KHAU DEN THO TAM LINH -->
+        <div class="cloth-table cosmos-stage">
+          <!-- XAP 78 LA BAY TREN QUY DAO VANG HOANG KIM -->
+          <div id="fanTray" class="fan-tray">
+            <div class="fan-horizon-rim" aria-hidden="true"></div>
+            <svg class="galactic-orbit-svg" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbitGoldGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#d4ae62" stop-opacity="0" />
+                  <stop offset="16%" stop-color="#e5c278" stop-opacity="0.52" />
+                  <stop offset="50%" stop-color="#ffe7a6" stop-opacity="0.95" />
+                  <stop offset="84%" stop-color="#e5c278" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#d4ae62" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M 10 202 Q 600 10 1190 202" fill="none" stroke="url(#orbitGoldGrad)" stroke-width="2" />
+              <path d="M 60 212 Q 600 34 1140 212" fill="none" stroke="url(#orbitGoldGrad)" stroke-width="0.9" stroke-opacity="0.5" stroke-dasharray="4 6" />
+            </svg>
+            <div class="fan-arc-glow" aria-hidden="true"></div>
+            <div id="shuffleVortex" class="shuffle-vortex" aria-hidden="true">
+              <span class="vortex-ring outer"></span>
+              <span class="vortex-ring inner"></span>
+            </div>
+
+            <div class="mobile-reticle-pointer" aria-hidden="true">
+              <span class="reticle-diamond">◆</span>
+            </div>
+
+            <div id="deckFan" class="deck-fan" role="list" aria-label="Bộ bài 78 lá úp trên cung ngân hà"></div>
+
+            <div class="mobile-reticle-hud" id="mobileReticleHud">
+              <span id="mobileFocusLabel" class="mobile-focus-label">Tâm ngân hà · Lá #1</span>
+              <button id="mobilePickCenterBtn" class="mobile-pick-btn" type="button">Bốc lá đang soi</button>
+            </div>
+          </div>
+
+          <div class="cosmos-star-accent" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+              <path d="M32 4 L37 27 L60 32 L37 37 L32 60 L27 37 L4 32 L27 27 Z" fill="rgba(235, 210, 152, 0.34)" />
+            </svg>
+          </div>
+
+          <!-- THAM NHUNG 3D NGHIENG TRANG TRI TRANG SAO & LA BAN PHUONG VI -->
+          <div class="velvet-mat">
+            <div class="velvet-surface" aria-hidden="true">
+              <svg class="velvet-filigree-svg" viewBox="0 0 900 420" preserveAspectRatio="none">
+                <rect x="14" y="14" width="872" height="392" rx="14" fill="none" stroke="#d4ae62" stroke-opacity="0.42" stroke-width="1.25" />
+                <rect x="24" y="24" width="852" height="372" rx="10" fill="none" stroke="#d4ae62" stroke-opacity="0.22" stroke-width="0.9" />
+                <g stroke="#e2c27d" stroke-opacity="0.56" fill="none">
+                  <path d="M 60 32 A 28 28 0 0 0 92 64 A 20 28 0 0 1 60 32 Z" fill="#e2c27d" fill-opacity="0.26" />
+                  <path d="M 840 32 A 28 28 0 0 1 808 64 A 20 28 0 0 0 840 32 Z" fill="#e2c27d" fill-opacity="0.26" />
+                  <circle cx="72" cy="368" r="14" stroke-dasharray="2 3" />
+                  <circle cx="828" cy="368" r="14" stroke-dasharray="2 3" />
+                  <path d="M72 346 L72 390 M50 368 L94 368 M57 353 L87 383 M87 353 L57 383" stroke-width="0.8" />
+                  <path d="M828 346 L828 390 M806 368 L850 368 M813 353 L843 383 M843 353 L813 383" stroke-width="0.8" />
+                </g>
+                <!-- La ban vang theu giua khan nhung -->
+                <g transform="translate(450 210)" stroke="#e4c37b" stroke-opacity="0.3" fill="none">
+                  <circle r="136" stroke-width="1" />
+                  <circle r="118" stroke-width="0.7" stroke-dasharray="3 5" />
+                  <circle r="68" stroke-width="0.8" />
+                  <path d="M 0 -152 L 10 -22 L 152 0 L 10 22 L 0 152 L -10 22 L -152 0 L -10 -22 Z" fill="#e4c37b" fill-opacity="0.11" stroke-width="0.9" />
+                  <path d="M -98 -98 L 98 98 M 98 -98 L -98 98" stroke-width="0.65" />
+                  <path d="M -182 0 A 26 26 0 1 0 -182 28" stroke-opacity="0.24" />
+                  <path d="M 182 0 A 26 26 0 1 1 182 28" stroke-opacity="0.24" />
+                </g>
+              </svg>
+            </div>
+            <div id="spreadBoard" class="spread-board" data-spread="three-card"></div>
+          </div>
+
+          <!-- THANH DIEU KHIEN DUOI THAM NHUNG -->
+          <div class="table-toolbar">
+            <div class="table-actions-left">
+              <button id="shuffleDeckBtn" class="btn-outline" type="button">Xào lại bộ bài</button>
+              <button id="dailyCardBtn" class="btn-outline" type="button">Lá bài hôm nay</button>
+              <button id="quickDrawBtn" class="btn-brass" type="button">Rút ngẫu nhiên</button>
+            </div>
+
+            <div class="stage-center-status">
+              <span class="stage-eyebrow" id="stageEyebrow">BÀN TRẢI BÀI — RÚT LÁ TIẾP THEO</span>
+              <p id="stageStatus" class="stage-status">Chọn lá tiếp theo · Đã rút 0 / 3 lá · Di chuột để soi lá, chạm để rút bài</p>
+            </div>
+
+            <div class="stage-tools">
+              <button id="flipAllBtn" class="btn-outline hidden" type="button">Lật tất cả lá</button>
+              <button id="interpretBtn" class="btn-brass hidden" type="button">Mở lời luận giải</button>
+              <button id="resetReadingBtn" class="btn-outline hidden" type="button">Trải ván mới</button>
+            </div>
+          </div>
+
+          <!-- KET QUA LUAN GIAI -->
+          <div id="readingResult" class="reading-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 78 LA BAI + THONG KE RUT TRUNG -->
+      <section id="tab-library" class="tab-panel">
+        <div class="library-head-info">
+          <h2 class="section-heading">Thư viện 78 Lá Bài Rider-Waite</h2>
+          <p class="field-hint">Tra cứu biểu tượng học, ý nghĩa xuôi/ngược chuyên sâu và thống kê số lần bạn đã rút trúng.</p>
+        </div>
+        <div class="library-toolbar">
+          <div class="search-wrap">
+            <input type="search" id="librarySearch" placeholder="Tìm theo tên lá bài hoặc từ khóa (VD: Mặt Trời, buông bỏ, tình yêu, Fool...)" />
+          </div>
+          <div class="filter-pills" id="libraryFilters">
+            <button class="filter-btn is-active" data-filter="all" type="button">Tất cả (78)</button>
+            <button class="filter-btn" data-filter="major" type="button">Ẩn Chính (22)</button>
+            <button class="filter-btn" data-filter="wands" type="button">Bộ Gậy · Lửa (14)</button>
+            <button class="filter-btn" data-filter="cups" type="button">Bộ Cốc · Nước (14)</button>
+            <button class="filter-btn" data-filter="swords" type="button">Bộ Kiếm · Khí (14)</button>
+            <button class="filter-btn" data-filter="pentacles" type="button">Bộ Tiền · Đất (14)</button>
+          </div>
+        </div>
+        <div id="libraryGrid" class="library-grid"></div>
+      </section>
+
+      <!-- TAB 3: NHAT KY TRAI BAI & NGHIEM LAI -->
+      <section id="tab-journal" class="tab-panel">
+        <div class="journal-header">
+          <div>
+            <h2 class="section-heading">Nhật ký trải bài & Nghiệm lại</h2>
+            <p class="field-hint">Theo dõi dòng chảy năng lượng qua từng lần trải bài và ghi lại độ ứng nghiệm thực tế (lưu tách biệt theo phiên của riêng bạn).</p>
+          </div>
+          <div class="journal-head-actions">
+            <button id="refreshJournalBtn" class="btn-outline" type="button">Làm mới</button>
+            <button id="newReadingFromJournalBtn" class="btn-brass" type="button">+ Trải bài mới</button>
+          </div>
+        </div>
+
+        <div class="journal-stats-grid" id="journalStatsGrid">
+          <div class="j-stat-card">
+            <span class="j-stat-label">Tổng số lần trải bài</span>
+            <strong class="j-stat-value" id="statTotalReadings">0 trải bài</strong>
+          </div>
+          <div class="j-stat-card">
+            <span class="j-stat-label">Lá bài xuất hiện nhiều nhất</span>
+            <strong class="j-stat-value" id="statTopCard">—</strong>
+          </div>
+          <div class="j-stat-card">
+            <span class="j-stat-label">Nguyên tố chủ đạo</span>
+            <strong class="j-stat-value" id="statTopElement">—</strong>
+          </div>
+        </div>
+
+        <div id="journalList" class="journal-list"></div>
+      </section>
+
+      <!-- TAB 4: BO GIAI NOI BO & SAO LUU -->
+      <section id="tab-engine" class="tab-panel">
+        <div class="engine-header">
+          <span class="stage-eyebrow">HỆ THỐNG LUẬN GIẢI 4 TẦNG · NỘI BỘ 100%</span>
+          <h2 class="section-heading">Bộ giải nội bộ Arcana Việt</h2>
+          <p class="field-hint">Mỗi bản luận giải được tổng hợp tự động từ ma trận 78 lá Rider-Waite × Vị trí trải bài × 9 Khía cạnh × Tương tác Tứ Nguyên Tố &amp; Hồ sơ Bản mệnh theo Can Chi Lập Xuân.</p>
+        </div>
+
+        <div class="engine-section-box">
+          <h3 class="engine-sub-title">Giọng văn luận giải (áp dụng trực tiếp vào bản giải)</h3>
+          <div class="tone-grid" id="toneSelectorGrid">
+            <button class="tone-card is-active" data-tone="empathetic" type="button">
+              <strong>Sâu sắc &amp; Đồng cảm</strong>
+              <span>Giọng văn ấm áp, thấu hiểu tâm lý, chữa lành và khích lệ tinh thần.</span>
+            </button>
+            <button class="tone-card" data-tone="direct" type="button">
+              <strong>Thẳng thắn &amp; Thực tế</strong>
+              <span>Đi thẳng vào trọng tâm, chỉ rõ nguyên nhân – giải pháp và hành động đo lường được.</span>
+            </button>
+            <button class="tone-card" data-tone="mystic" type="button">
+              <strong>Huyền học &amp; Biểu tượng</strong>
+              <span>Giàu hình ảnh chiêm tinh, nguyên tố, chu kỳ năng lượng và triết lý Tarot.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="engine-layers-grid">
+          <div class="engine-layer-card">
+            <strong>1. Trọng số Ẩn Chính / Phụ</strong>
+            <p>Phân biệt giữa bài học định mệnh dài hạn (22 lá Ẩn Chính) và những tình huống có thể chủ động xoay chuyển hằng ngày (56 lá Ẩn Phụ).</p>
+          </div>
+          <div class="engine-layer-card">
+            <strong>2. Ma trận Khía cạnh × Vị trí</strong>
+            <p>Từng lá bài được dịch nghĩa riêng theo vị trí (Quá khứ, Hiện tại, Tương lai, Rào cản...) và 9 khía cạnh cụ thể bạn chọn.</p>
+          </div>
+          <div class="engine-layer-card">
+            <strong>3. Mạch chuyển dịch Nguyên tố</strong>
+            <p>Phân tích sự chuyển hóa giữa Lửa, Nước, Khí, Đất từ lá đầu tới lá cuối để phát hiện nguyên nhân gốc và yếu tố đang thiếu hụt.</p>
+          </div>
+          <div class="engine-layer-card">
+            <strong>4. Tích hợp Hồ sơ Bản mệnh</strong>
+            <p>Quy đổi Âm lịch &amp; Tiết Lập Xuân để kết nối Can Chi, Nạp Âm, Cung Hoàng Đạo, Con số chủ đạo và Lá Bản Mệnh cá nhân.</p>
+          </div>
+        </div>
+
+        <div class="engine-footer-grid">
+          <div class="engine-backup-box">
+            <div>
+              <h3 class="engine-sub-title">Sao lưu &amp; Khôi phục dữ liệu</h3>
+              <p class="field-hint">Xuất toàn bộ Nhật ký phiên hiện tại và Hồ sơ bản mệnh thành file JSON để lưu trữ an toàn.</p>
+            </div>
+            <div class="backup-actions">
+              <button id="exportBackupBtn" class="btn-outline" type="button">Xuất file JSON</button>
+              <label class="btn-outline file-import-label" for="importBackupInput">Nhập file JSON</label>
+              <input id="importBackupInput" class="hidden" type="file" accept="application/json,.json" />
+            </div>
+          </div>
+
+          <div class="engine-backup-box">
+            <div>
+              <h3 class="engine-sub-title">Kết nối AI mở rộng (tùy chọn)</h3>
+              <p class="field-hint">Muốn viết thêm đoạn tổng kết bằng Ollama cục bộ, Google Gemini hoặc OpenAI key cá nhân?</p>
+            </div>
+            <div class="backup-actions">
+              <button id="openAiModalBtn" class="btn-brass" type="button">Cấu hình nguồn AI</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL HO SO BAN MENH (CO XEM TRUOC TRUC TIEP) -->
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel profile-modal">
+      <button class="modal-close" id="closeProfileModal" type="button" aria-label="Đóng">×</button>
+      <h2 class="section-heading">Hồ sơ bản mệnh</h2>
+      <p class="field-hint">Dữ liệu lưu cục bộ trên trình duyệt, dùng để cá nhân hóa thông điệp cốt lõi khi bật nút <strong>Hồ sơ bản mệnh</strong> (miễn phí 100%).</p>
+
+      <div class="field-group">
+        <label class="field-label" for="profileName">Tên gọi</label>
+        <input type="text" id="profileName" placeholder="Ví dụ: Minh Anh" />
+      </div>
+
+      <div class="profile-modal-row">
+        <div class="field-group">
+          <label class="field-label" for="profileBirthDate">Ngày sinh dương lịch (DD/MM/YYYY)</label>
+          <input type="text" id="profileBirthDate" placeholder="DD/MM/YYYY (VD: 20/01/1998)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="profileBirthTime">Giờ sinh (tùy chọn)</label>
+          <input type="text" id="profileBirthTime" placeholder="HH:MM (VD: 08:30)" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="profileGender">Giới tính (xem Âm Nam / Dương Nữ)</label>
+        <select id="profileGender">
+          <option value="">Không chọn</option>
+          <option value="male">Nam</option>
+          <option value="female">Nữ</option>
+          <option value="other">Khác</option>
+        </select>
+      </div>
+
+      <div class="profile-preview-box" id="profilePreviewBox">
+        <div class="preview-line"><span>Cung Hoàng Đạo:</span><strong id="prevZodiac">Chưa chọn ngày sinh</strong></div>
+        <div class="preview-line"><span>Con số chủ đạo:</span><strong id="prevLifePath">—</strong></div>
+        <div class="preview-line"><span>Can Chi &amp; Ngũ hành Nạp Âm:</span><strong id="prevEastern">—</strong></div>
+        <div class="preview-line"><span>Lá Bản Mệnh Tarot:</span><strong id="prevBirthCard">—</strong></div>
+      </div>
+
+      <div class="modal-actions modal-actions-split">
+        <button id="cancelProfileBtn" class="btn-outline" type="button">Đóng</button>
+        <button id="saveProfileBtn" class="btn-brass" type="button">Lưu hồ sơ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHI TIET LA BAI -->
+  <div id="cardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel card-detail-modal">
+      <button class="modal-close" id="closeCardModal" type="button" aria-label="Đóng">×</button>
+      <div id="cardModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CAU HINH AI TUY CHON -->
+  <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel ai-config-modal">
+      <button class="modal-close" id="closeAiModal" type="button" aria-label="Đóng">×</button>
+      <h2 class="section-heading">Nguồn luận giải AI</h2>
+      <p class="field-hint">Mặc định hệ thống dùng bộ giải 78 lá nội bộ (offline). Nếu muốn viết thêm đoạn kết nối riêng, có thể nối Ollama cục bộ hoặc nhập API key cá nhân.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="aiProvider">Chế độ</label>
+        <select id="aiProvider">
+          <option value="local">Bộ giải nội bộ (Offline, mặc định)</option>
+          <option value="ollama">Ollama cục bộ (chỉ máy chủ local)</option>
+          <option value="gemini">Google Gemini API</option>
+          <option value="openai">OpenAI / OpenAI-Compatible API</option>
+        </select>
+      </div>
+
+      <div class="field-group" id="aiBaseUrlGroup">
+        <label class="field-label" for="aiBaseUrl">Endpoint Base URL (HTTPS công khai)</label>
+        <input type="text" id="aiBaseUrl" placeholder="https://api.openai.com/v1" />
+      </div>
+
+      <div class="field-group" id="aiModelGroup">
+        <label class="field-label" for="aiModel">Tên Model</label>
+        <input type="text" id="aiModel" placeholder="qwen2.5:7b / gemini-2.5-flash / gpt-4o-mini" />
+      </div>
+
+      <div class="field-group" id="aiKeyGroup">
+        <label class="field-label" for="aiApiKey">API Key (chỉ lưu trong trình duyệt)</label>
+        <input type="password" id="aiApiKey" placeholder="Để trống nếu dùng Ollama hoặc bộ giải nội bộ" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="saveAiConfigBtn" class="btn-brass" type="button">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHIA SE LINK DA THIET BI -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel ai-config-modal">
+      <button class="modal-close" id="closeShareModal" type="button" aria-label="Đóng">×</button>
+      <h2 class="section-heading">Mở trên điện thoại &amp; nhiều thiết bị</h2>
+      <p class="field-hint">Tùy vào vị trí người xem mà chọn đúng địa chỉ:</p>
+      <div id="shareLinksBody" class="share-links-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
