@@ -40,6 +40,7 @@ const state = {
   isShuffling: false,
   shuffledDeck: [],
   fanButtons: [],
+  fanWindowStart: 0,
   pickedSlots: [],
   currentReading: null,
   currentSavedId: null,
@@ -741,18 +742,19 @@ async function shuffleNewDeck({ animate = false } = {}) {
     body: JSON.stringify({ allowReversed: state.allowReversed })
   });
 
-  const centerX = Math.max(120, ((el.deckFan.clientWidth || 1000) - 68) / 2);
+  const centerX = Math.max(120, ((el.deckFan.clientWidth || 820) - 78) / 2);
 
   if (!isMobile) {
+    state.fanWindowStart = 0;
     // Nhịp 1: Thu gọn 78 lá vào tâm (chỉ đổi transform/opacity trên GPU)
     for (const entry of state.fanButtons) {
       const distFromMid = Math.abs(entry.index - 38.5);
       const jitter = ((entry.index % 7) - 3) * 0.9;
-      entry.btn.classList.remove('is-picked', 'is-fanning');
+      entry.btn.classList.remove('is-picked', 'is-fanning', 'is-arc-tucked');
       entry.btn.classList.add('is-shuffling');
       entry.btn.disabled = false;
       entry.btn.style.setProperty('--shuffle-delay', `${Math.round(distFromMid * 0.85)}ms`);
-      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 28px, 0) rotate(${jitter.toFixed(1)}deg)`;
+      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 24px, 0) rotate(${jitter.toFixed(1)}deg)`;
     }
     await sleep(190);
 
@@ -927,13 +929,15 @@ function updateMobileGalacticArc(silent = false) {
 function layoutFanDeck({ applyTransform = true } = {}) {
   if (!state.fanButtons.length) return;
   const isMobile = window.innerWidth <= 700;
+  const topPill = document.getElementById('fanTopPill');
   if (isMobile) {
+    if (topPill) topPill.textContent = 'Chọn bài từ bộ Nguyệt Ấn (78 lá)';
     for (const entry of state.fanButtons) {
       entry.btn.style.width = '';
       entry.btn.style.height = '';
       entry.btn.style.zIndex = '';
+      entry.btn.classList.remove('is-centered', 'is-arc-tucked');
       if (applyTransform) entry.btn.style.transform = '';
-      entry.btn.classList.remove('is-centered');
     }
     const maxScroll = Math.max(0, el.deckFan.scrollWidth - el.deckFan.clientWidth);
     if (maxScroll > 0 && el.deckFan.scrollLeft === 0) {
@@ -943,26 +947,48 @@ function layoutFanDeck({ applyTransform = true } = {}) {
     return;
   }
 
-  const containerWidth = Math.max(320, el.deckFan.clientWidth || 840);
-  const cardWidth = containerWidth < 860 ? 56 : 68;
-  const sideMargin = 14;
-  const usableSpan = Math.max(200, containerWidth - cardWidth - sideMargin * 2);
   const total = state.fanButtons.length;
-  const maxAngle = containerWidth < 860 ? 16 : 21;
+  const windowSize = Math.min(total, 19);
+  const maxStart = Math.max(0, total - windowSize);
+  const winStart = Math.max(0, Math.min(state.fanWindowStart || 0, maxStart));
+  state.fanWindowStart = winStart;
+  const pageIdx = Math.min(4, Math.floor(winStart / 19) + 1);
+  if (topPill) topPill.textContent = `Chọn bài từ bộ Nguyệt Ấn (78 lá · Vòng ${pageIdx}/4)`;
+
+  const containerWidth = Math.max(320, el.deckFan.clientWidth || 820);
+  const cardWidth = containerWidth < 860 ? 64 : 78;
+  const sideMargin = 22;
+  const usableSpan = Math.max(220, containerWidth - cardWidth - sideMargin * 2);
+  const maxAngle = containerWidth < 860 ? 15 : 19;
 
   for (const entry of state.fanButtons) {
     const { btn, index } = entry;
-    const t = total > 1 ? index / (total - 1) : 0.5;
+    btn.style.width = `${cardWidth}px`;
+    btn.style.height = `${Math.round(cardWidth * 1.615)}px`;
+
+    const localIdx = index - winStart;
+    if (localIdx < 0 || localIdx >= windowSize) {
+      const edgeX = localIdx < 0 ? sideMargin : sideMargin + usableSpan;
+      const edgeAngle = localIdx < 0 ? -maxAngle : maxAngle;
+      const tuckedTransform = `translate3d(${edgeX.toFixed(1)}px, ${(maxAngle + 10).toFixed(1)}px, 0) rotate(${edgeAngle.toFixed(2)}deg) scale(0.9)`;
+      btn.classList.add('is-arc-tucked');
+      btn.style.zIndex = '0';
+      btn.dataset.restTransform = tuckedTransform;
+      btn.dataset.hoverTransform = tuckedTransform;
+      if (applyTransform) btn.style.transform = tuckedTransform;
+      continue;
+    }
+
+    btn.classList.remove('is-arc-tucked');
+    const t = windowSize > 1 ? localIdx / (windowSize - 1) : 0.5;
     const norm = t * 2 - 1;
     const x = sideMargin + t * usableSpan;
-    const y = norm * norm * 28 + 2;
+    const y = norm * norm * 22 + 2;
     const angle = norm * maxAngle;
 
-    btn.style.width = `${cardWidth}px`;
-    btn.style.height = `${Math.round(cardWidth * 1.62)}px`;
-    btn.style.zIndex = String(index + 1);
+    btn.style.zIndex = String(localIdx + 2);
     const restTransform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg)`;
-    const hoverTransform = `translate3d(${x.toFixed(1)}px, ${(y - 18).toFixed(1)}px, 0) rotate(${(angle * 0.16).toFixed(2)}deg) scale(1.15)`;
+    const hoverTransform = `translate3d(${x.toFixed(1)}px, ${(y - 18).toFixed(1)}px, 0) rotate(${(angle * 0.16).toFixed(2)}deg) scale(1.14)`;
     btn.dataset.restTransform = restTransform;
     btn.dataset.hoverTransform = hoverTransform;
     if (applyTransform) btn.style.transform = restTransform;
@@ -1153,7 +1179,8 @@ function updateStageControls() {
   const allPicked = count === target;
   const allFlipped = allPicked && state.pickedSlots.every((s) => s.flipped);
 
-  el.fanTray.classList.toggle('hidden', allPicked);
+  el.fanTray.classList.remove('hidden');
+  el.fanTray.classList.toggle('is-complete', allPicked);
   el.flipAllBtn.classList.toggle('hidden', !allPicked || allFlipped);
   el.interpretBtn.classList.toggle('hidden', !allFlipped);
   el.resetReadingBtn.classList.toggle('hidden', count === 0);
@@ -1167,14 +1194,14 @@ function updateStageControls() {
     el.stageEyebrow.textContent = 'BÀN TRẢI BÀI — RÚT LÁ TIẾP THEO';
     const isMobile = window.innerWidth <= 700;
     el.stageStatus.textContent = isMobile
-      ? `Vị trí "${spread.positions[count].title}" · Đã rút ${count}/${target} lá`
-      : `Vị trí "${spread.positions[count].title}" · Đã rút ${count}/${target} lá · Rê chuột để soi & chạm để rút`;
+      ? `Chạm "Bốc lá đang soi" (${count}/${target})`
+      : `Vị trí "${spread.positions[count].title}" (${count}/${target}) · Rê chuột chọn từ bộ 78 lá`;
   } else if (!allFlipped) {
     el.stageEyebrow.textContent = 'ĐÃ RÚT ĐỦ BÀI — LẬT MỞ LÁ';
-    el.stageStatus.textContent = 'Chạm từng lá để lật mở hoặc bấm "Lật tất cả lá"';
+    el.stageStatus.textContent = 'Nhấp từng lá trên thảm hoặc bấm "Lật tất cả lá"';
   } else if (!state.currentReading) {
     el.stageEyebrow.textContent = 'SẴN SÀNG LUẬN GIẢI';
-    el.stageStatus.textContent = 'Bấm "Mở lời luận giải" để xem phân tích 5 phần chuyên sâu';
+    el.stageStatus.textContent = 'Bấm "Mở lời luận giải" để xem luận giải 5 phần';
   } else {
     el.stageEyebrow.textContent = 'HOÀN TẤT TRẢI BÀI — LUẬN GIẢI CHUYÊN SÂU';
     el.stageStatus.textContent = `${state.currentReading.spreadName} · ${state.currentReading.topicLabel}`;
@@ -2049,6 +2076,31 @@ function bindEvents() {
     });
   }
   el.quickDrawBtn.addEventListener('click', () => quickDrawRemaining());
+
+  const fanPrevBtn = document.getElementById('fanPrevBtn');
+  const fanNextBtn = document.getElementById('fanNextBtn');
+  const shiftFanWindow = (delta) => {
+    if (window.innerWidth <= 700 || state.isShuffling) return;
+    const maxStart = Math.max(0, state.fanButtons.length - 19);
+    const next = Math.max(0, Math.min(maxStart, (state.fanWindowStart || 0) + delta));
+    if (next !== state.fanWindowStart) {
+      state.fanWindowStart = next;
+      playCardTone('sweep', next / Math.max(1, maxStart));
+      layoutFanDeck();
+    }
+  };
+  if (fanPrevBtn) fanPrevBtn.addEventListener('click', () => shiftFanWindow(-19));
+  if (fanNextBtn) fanNextBtn.addEventListener('click', () => shiftFanWindow(19));
+  if (el.deckFan) {
+    el.deckFan.addEventListener('wheel', (e) => {
+      if (window.innerWidth <= 700 || state.isShuffling) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) > 8) {
+        e.preventDefault();
+        shiftFanWindow(delta > 0 ? 6 : -6);
+      }
+    }, { passive: false });
+  }
 
   if (el.mobilePickCenterBtn) {
     el.mobilePickCenterBtn.addEventListener('click', () => {

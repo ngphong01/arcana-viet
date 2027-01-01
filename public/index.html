@@ -21,43 +21,47 @@
     <canvas id="cosmosCanvas"></canvas>
   </div>
 
-  <!-- Dùng chung 1 symbol mặt sau Sơn Mài Đen Khảm Sen & Trăng Vàng cho toàn bộ 78 lá -->
+  <!-- Dùng chung 1 symbol mặt sau Sơn Mài Đen Khảm Sen & Trăng Vàng tinh giản thanh thoát -->
   <svg class="svg-defs" aria-hidden="true" width="0" height="0">
     <defs>
-      <pattern id="plaidBackPat" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <line x1="0" y1="0" x2="0" y2="16" stroke="#dfc184" stroke-width="0.4" stroke-opacity="0.14" />
-        <line x1="0" y1="0" x2="16" y2="0" stroke="#dfc184" stroke-width="0.4" stroke-opacity="0.14" />
-      </pattern>
-      <radialGradient id="backCenterGlow" cx="50%" cy="50%" r="62%">
-        <stop offset="0%" stop-color="#261510" />
-        <stop offset="56%" stop-color="#130b09" />
+      <radialGradient id="backCenterGlow" cx="50%" cy="46%" r="62%">
+        <stop offset="0%" stop-color="#22130f" />
+        <stop offset="58%" stop-color="#130b09" />
         <stop offset="100%" stop-color="#090505" />
       </radialGradient>
       <symbol id="card-back-symbol" viewBox="0 0 200 320">
-        <rect width="200" height="320" rx="10" fill="url(#backCenterGlow)" />
-        <rect x="6" y="6" width="188" height="308" rx="7" fill="url(#plaidBackPat)" stroke="#e7cf98" stroke-width="2" />
-        <rect x="13" y="13" width="174" height="294" rx="4" fill="none" stroke="#d4ae62" stroke-width="0.9" stroke-opacity="0.76" />
-        <rect x="18" y="18" width="164" height="284" rx="3" fill="none" stroke="#d4ae62" stroke-width="0.5" stroke-dasharray="2 3" stroke-opacity="0.45" />
-        <g stroke="#ebd197" fill="none" stroke-opacity="0.94">
-          <circle cx="100" cy="160" r="58" stroke-width="1.2" fill="#120908" fill-opacity="0.9" />
-          <circle cx="100" cy="160" r="46" stroke-width="0.75" stroke-dasharray="2 3" />
-          <!-- Hoa Sen vàng sơn mài ở tâm -->
-          <path d="M100 120 C110 138 112 154 100 174 C88 154 90 138 100 120 Z" fill="#e7cf98" fill-opacity="0.32" stroke-width="1.15" />
-          <path d="M100 174 C82 162 72 146 74 132 C84 140 94 152 100 174 Z" fill="#d4ae62" fill-opacity="0.22" stroke-width="1" />
-          <path d="M100 174 C118 162 128 146 126 132 C116 140 106 152 100 174 Z" fill="#d4ae62" fill-opacity="0.22" stroke-width="1" />
-          <path d="M100 176 C74 172 60 160 58 147 C72 151 87 160 100 176 Z" fill="#d4ae62" fill-opacity="0.16" stroke-width="0.9" />
-          <path d="M100 176 C126 172 140 160 142 147 C128 151 113 160 100 176 Z" fill="#d4ae62" fill-opacity="0.16" stroke-width="0.9" />
-          <path d="M84 180 Q100 189 116 180" stroke-width="1" />
-          <!-- Trăng khuyết trên đài sen & sao 4 cánh trên/dưới -->
-          <path d="M106 86 A13 13 0 1 0 106 108 A9.5 13 0 1 1 106 86 Z" fill="#ebd197" fill-opacity="0.86" stroke="none" />
-          <path d="M100 40 L105 58 L120 63 L105 68 L100 84 L95 68 L80 63 L95 58 Z" fill="#d4ae62" fill-opacity="0.68" />
-          <path d="M100 232 L105 250 L120 255 L105 260 L100 278 L95 260 L80 255 L95 250 Z" fill="#d4ae62" fill-opacity="0.68" />
-          <circle cx="70" cy="100" r="1.6" fill="#ebd197" stroke="none" />
-          <circle cx="130" cy="100" r="1.6" fill="#ebd197" stroke="none" />
-          <circle cx="70" cy="220" r="1.6" fill="#ebd197" stroke="none" />
-          <circle cx="130" cy="220" r="1.6" fill="#ebd197" stroke="none" />
+        <rect width="200" height="320" rx="11" fill="url(#backCenterGlow)" />
+        <rect x="7" y="7" width="186" height="306" rx="8" fill="none" stroke="#e5c57e" stroke-width="2" />
+        <rect x="14" y="14" width="172" height="292" rx="5" fill="none" stroke="#d4ae62" stroke-width="0.8" stroke-opacity="0.7" />
+        <!-- Hoa van goc son mai mem mai -->
+        <g stroke="#e5c57e" stroke-width="1.05" fill="none" stroke-opacity="0.82">
+          <path d="M16 48 C16 24 24 16 48 16 M22 36 C28 24 36 22 44 22" />
+          <path d="M184 48 C184 24 176 16 152 16 M178 36 C172 24 164 22 156 22" />
+          <path d="M16 272 C16 296 24 304 48 304 M22 284 C28 296 36 298 44 298" />
+          <path d="M184 272 C184 296 176 304 152 304 M178 284 C172 296 164 298 156 298" />
         </g>
-        <path d="M18 32 Q32 32 32 18 M168 18 Q168 32 182 32 M18 288 Q32 288 32 302 M168 302 Q168 288 182 288" stroke="#e7cf98" stroke-width="1.1" fill="none" stroke-opacity="0.82" />
+        <!-- Hoa Sen vang son mai o giua + Trang Khuyet & Sao -->
+        <g stroke="#ecd29a" fill="none" stroke-opacity="0.95">
+          <!-- Canh sen giua & hai ben -->
+          <path d="M100 106 C114 130 116 154 100 182 C84 154 86 130 100 106 Z" fill="#e5c57e" fill-opacity="0.34" stroke-width="1.35" />
+          <path d="M100 182 C78 168 65 148 67 128 C79 138 92 154 100 182 Z" fill="#d4ae62" fill-opacity="0.24" stroke-width="1.15" />
+          <path d="M100 182 C122 168 135 148 133 128 C121 138 108 154 100 182 Z" fill="#d4ae62" fill-opacity="0.24" stroke-width="1.15" />
+          <path d="M100 185 C67 179 49 162 47 144 C64 149 83 163 100 185 Z" fill="#d4ae62" fill-opacity="0.18" stroke-width="1" />
+          <path d="M100 185 C133 179 151 162 153 144 C136 149 117 163 100 185 Z" fill="#d4ae62" fill-opacity="0.18" stroke-width="1" />
+          <path d="M100 187 C76 192 60 188 54 180 C70 181 86 184 100 187 Z" fill="#d4ae62" fill-opacity="0.14" stroke-width="0.9" />
+          <path d="M100 187 C124 192 140 188 146 180 C130 181 114 184 100 187 Z" fill="#d4ae62" fill-opacity="0.14" stroke-width="0.9" />
+          <path d="M76 196 Q100 207 124 196" stroke-width="1.1" />
+          <!-- Trang khuyet tren & duoi dai sen -->
+          <path d="M106 62 A15 15 0 1 0 106 88 A11 15 0 1 1 106 62 Z" fill="#ecd29a" fill-opacity="0.88" stroke="none" />
+          <path d="M94 232 A14 14 0 1 1 94 256 A10 14 0 1 0 94 232 Z" fill="#ecd29a" fill-opacity="0.78" stroke="none" />
+          <!-- Cac ngoi sao 4 canh & hat vang nho -->
+          <path d="M100 26 L103 36 L112 39 L103 42 L100 52 L97 42 L88 39 L97 36 Z" fill="#e5c57e" fill-opacity="0.8" stroke="none" />
+          <path d="M100 268 L103 278 L112 281 L103 284 L100 294 L97 284 L88 281 L97 278 Z" fill="#e5c57e" fill-opacity="0.8" stroke="none" />
+          <path d="M56 88 L58 94 L64 96 L58 98 L56 104 L54 98 L48 96 L54 94 Z" fill="#e5c57e" fill-opacity="0.75" stroke="none" />
+          <path d="M144 88 L146 94 L152 96 L146 98 L144 104 L142 98 L136 96 L142 94 Z" fill="#e5c57e" fill-opacity="0.75" stroke="none" />
+          <circle cx="56" cy="222" r="2" fill="#e5c57e" fill-opacity="0.72" stroke="none" />
+          <circle cx="144" cy="222" r="2" fill="#e5c57e" fill-opacity="0.72" stroke="none" />
+        </g>
       </symbol>
     </defs>
   </svg>
@@ -175,23 +179,13 @@
 
         <!-- SAN KHAU BAN GO TRAM VA THAM NHUNG DO -->
         <div class="cloth-table cosmos-stage">
-          <!-- XAP 78 LA NAM TREN NUA TREN BAN GO, TACH BIET HOAN TOAN VOI THAM -->
+          <!-- XAP 78 LA XOE RE QUAT NAM HAN TREN MAT BAN GO -->
           <div id="fanTray" class="fan-tray">
-            <div class="fan-top-pill">Chọn bài từ bộ Nguyệt Ấn (78 lá)</div>
-            <div class="fan-horizon-rim" aria-hidden="true"></div>
-            <svg class="galactic-orbit-svg" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="orbitGoldGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stop-color="#d4ae62" stop-opacity="0" />
-                  <stop offset="16%" stop-color="#e5c278" stop-opacity="0.52" />
-                  <stop offset="50%" stop-color="#ffe7a6" stop-opacity="0.95" />
-                  <stop offset="84%" stop-color="#e5c278" stop-opacity="0.52" />
-                  <stop offset="100%" stop-color="#d4ae62" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M 10 202 Q 600 10 1190 202" fill="none" stroke="url(#orbitGoldGrad)" stroke-width="2" />
-              <path d="M 60 212 Q 600 34 1140 212" fill="none" stroke="url(#orbitGoldGrad)" stroke-width="0.9" stroke-opacity="0.5" stroke-dasharray="4 6" />
-            </svg>
+            <div class="fan-header-bar">
+              <button id="fanPrevBtn" class="fan-nav-btn" type="button" aria-label="Xem nhóm lá trước">‹</button>
+              <span id="fanTopPill" class="fan-top-pill">Chọn bài từ bộ Nguyệt Ấn (78 lá · Vòng 1/4)</span>
+              <button id="fanNextBtn" class="fan-nav-btn" type="button" aria-label="Xem nhóm lá tiếp">›</button>
+            </div>
             <div class="fan-arc-glow" aria-hidden="true"></div>
             <div id="shuffleVortex" class="shuffle-vortex" aria-hidden="true">
               <span class="vortex-ring outer"></span>
@@ -221,23 +215,25 @@
             <div id="spreadMatRibbon" class="spread-mat-ribbon">✦ 3 Lá · Dòng Thời Gian ✦</div>
             <div class="velvet-surface" aria-hidden="true">
               <svg class="velvet-filigree-svg" viewBox="0 0 900 420" preserveAspectRatio="none">
-                <rect x="14" y="14" width="872" height="392" rx="14" fill="none" stroke="#e4c279" stroke-opacity="0.54" stroke-width="1.35" />
-                <rect x="24" y="24" width="852" height="372" rx="10" fill="none" stroke="#d4ae62" stroke-opacity="0.28" stroke-width="0.9" />
-                <g stroke="#e6c782" stroke-opacity="0.62" fill="none" stroke-width="1.2">
-                  <path d="M24 72 C24 38 38 24 72 24 M34 52 C42 38 52 34 68 34" />
-                  <path d="M876 72 C876 38 862 24 828 24 M866 52 C858 38 848 34 832 34" />
-                  <path d="M24 348 C24 382 38 396 72 396 M34 368 C42 382 52 386 68 386" />
-                  <path d="M876 348 C876 382 862 396 828 396 M866 368 C858 382 848 386 832 386" />
-                  <path d="M 54 46 A 20 20 0 0 0 78 70 A 14 20 0 0 1 54 46 Z" fill="#e6c782" fill-opacity="0.24" stroke="none" />
-                  <path d="M 846 46 A 20 20 0 0 1 822 70 A 14 20 0 0 0 846 46 Z" fill="#e6c782" fill-opacity="0.24" stroke="none" />
-                </g>
-                <!-- Hoa van sen nguyet an theu giua khan nhung do -->
-                <g transform="translate(450 210)" stroke="#e4c37b" stroke-opacity="0.26" fill="none">
-                  <circle r="134" stroke-width="1" />
-                  <circle r="114" stroke-width="0.7" stroke-dasharray="3 5" />
-                  <circle r="66" stroke-width="0.8" />
-                  <path d="M 0 -150 L 10 -22 L 150 0 L 10 22 L 0 150 L -10 22 L -150 0 L -10 -22 Z" fill="#e4c37b" fill-opacity="0.09" stroke-width="0.9" />
-                  <path d="M -94 -94 L 94 94 M 94 -94 L -94 94" stroke-width="0.6" />
+                <defs>
+                  <filter id="velvetNapNoise" x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" stitchTiles="stitch" result="n" />
+                    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0" />
+                  </filter>
+                </defs>
+                <rect x="0" y="0" width="900" height="420" rx="14" filter="url(#velvetNapNoise)" opacity="0.55" />
+                <rect x="13" y="13" width="874" height="394" rx="12" fill="none" stroke="#e4c279" stroke-opacity="0.62" stroke-width="1.35" stroke-dasharray="4 2" />
+                <rect x="21" y="21" width="858" height="378" rx="9" fill="none" stroke="#d4ae62" stroke-opacity="0.34" stroke-width="0.9" />
+                <!-- Hoa van son mai uon luon chi vang 4 goc tham nhung -->
+                <g stroke="#e6c782" stroke-opacity="0.78" fill="none" stroke-width="1.35" stroke-linecap="round">
+                  <path d="M22 108 C24 62 34 32 108 22 M28 76 C34 46 50 32 78 28 M34 52 C46 52 54 44 54 34 M48 26 C64 26 70 36 62 44 C56 50 46 46 46 38 M26 48 C26 64 36 70 44 62" />
+                  <path d="M878 108 C876 62 866 32 792 22 M872 76 C866 46 850 32 822 28 M866 52 C854 52 846 44 846 34 M852 26 C836 26 830 36 838 44 C844 50 854 46 854 38 M874 48 C874 64 864 70 856 62" />
+                  <path d="M22 312 C24 358 34 388 108 398 M28 344 C34 374 50 388 78 392 M34 368 C46 368 54 376 54 386 M48 394 C64 394 70 384 62 376 C56 370 46 374 46 382 M26 372 C26 356 36 350 44 358" />
+                  <path d="M878 312 C876 358 866 388 792 398 M872 344 C866 374 850 388 822 392 M866 368 C854 368 846 376 846 386 M852 394 C836 394 830 384 838 376 C844 370 854 374 854 382 M874 372 C874 356 864 350 856 358" />
+                  <path d="M40 30 L43 37 L50 40 L43 43 L40 50 L37 43 L30 40 L37 37 Z" fill="#e6c782" fill-opacity="0.58" stroke="none" />
+                  <path d="M860 30 L863 37 L870 40 L863 43 L860 50 L857 43 L850 40 L857 37 Z" fill="#e6c782" fill-opacity="0.58" stroke="none" />
+                  <path d="M40 370 L43 377 L50 380 L43 383 L40 390 L37 383 L30 380 L37 377 Z" fill="#e6c782" fill-opacity="0.58" stroke="none" />
+                  <path d="M860 370 L863 377 L870 380 L863 383 L860 390 L857 383 L850 380 L857 377 Z" fill="#e6c782" fill-opacity="0.58" stroke="none" />
                 </g>
               </svg>
             </div>
