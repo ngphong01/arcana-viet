@@ -143,7 +143,7 @@ function ensureAudioContext() {
 
 function getNoiseBuffer(ctx) {
   if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
-  const length = Math.floor(ctx.sampleRate * 0.12);
+  const length = Math.floor(ctx.sampleRate * 0.14);
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < length; i += 1) {
@@ -153,7 +153,7 @@ function getNoiseBuffer(ctx) {
   return buffer;
 }
 
-function triggerPaperBrush(ctx, startTime, { freq = 2600, q = 2.6, duration = 0.032, peak = 0.065, pitchHz = 0 } = {}) {
+function triggerPaperBrush(ctx, startTime, { freq = 2400, q = 1.5, duration = 0.044, peak = 0.18, pitchHz = 0 } = {}) {
   const src = ctx.createBufferSource();
   src.buffer = getNoiseBuffer(ctx);
 
@@ -164,7 +164,7 @@ function triggerPaperBrush(ctx, startTime, { freq = 2600, q = 2.6, duration = 0.
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.linearRampToValueAtTime(peak, startTime + 0.005);
+  gain.gain.linearRampToValueAtTime(peak, startTime + 0.006);
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
   src.connect(filter);
@@ -178,7 +178,7 @@ function triggerPaperBrush(ctx, startTime, { freq = 2600, q = 2.6, duration = 0.
     const oscGain = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(pitchHz, startTime);
-    oscGain.gain.setValueAtTime(peak * 0.24, startTime);
+    oscGain.gain.setValueAtTime(peak * 0.28, startTime);
     oscGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
     osc.connect(oscGain);
     oscGain.connect(ctx.destination);
@@ -189,49 +189,54 @@ function triggerPaperBrush(ctx, startTime, { freq = 2600, q = 2.6, duration = 0.
 
 function bindFirstGestureAudioUnlock() {
   const unlock = () => {
+    if (audioCtx && audioCtx.state === 'running') return;
     ensureAudioContext();
   };
-  ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
-    window.addEventListener(evt, unlock, { once: true, capture: true, passive: true });
+  ['pointerdown', 'mousedown', 'touchend', 'click', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, unlock, { capture: true, passive: true });
   });
 }
 
 function playCardTone(kind = 'pick', arcRatio = 0.5) {
   if (!state.soundEnabled) return;
   try {
-    if ((kind === 'sweep' || kind === 'tick') && !audioCtx) return;
+    if ((kind === 'sweep' || kind === 'tick') && navigator.userActivation && !navigator.userActivation.hasBeenActive && (!audioCtx || audioCtx.state !== 'running')) {
+      return;
+    }
     const ctx = ensureAudioContext();
+    if (!ctx || ctx.state === 'suspended') {
+      if (kind !== 'shuffle' && kind !== 'flip' && kind !== 'pick') return;
+    }
     if (!ctx) return;
     const now = ctx.currentTime;
 
     if (kind === 'sweep' || kind === 'tick') {
-      if (ctx.state === 'suspended') return;
       const perfNow = performance.now();
       if (perfNow - lastSweepSoundMs < 24) return;
       lastSweepSoundMs = perfNow;
       const ratio = Math.max(0, Math.min(1, Number(arcRatio) || 0.5));
       triggerPaperBrush(ctx, now, {
-        freq: 2100 + ratio * 1500,
-        q: 2.8,
-        duration: 0.028,
-        peak: 0.068,
-        pitchHz: 520 + ratio * 280
+        freq: 1850 + ratio * 1550,
+        q: 1.45,
+        duration: 0.044,
+        peak: 0.19,
+        pitchHz: 460 + ratio * 320
       });
       return;
     }
 
     if (kind === 'shuffle') {
-      triggerPaperBrush(ctx, now, { freq: 1700, q: 1.6, duration: 0.09, peak: 0.09, pitchHz: 190 });
+      triggerPaperBrush(ctx, now, { freq: 1650, q: 1.3, duration: 0.095, peak: 0.22, pitchHz: 190 });
       return;
     }
 
     if (kind === 'flip') {
-      triggerPaperBrush(ctx, now, { freq: 2900, q: 2.2, duration: 0.075, peak: 0.1, pitchHz: 460 });
+      triggerPaperBrush(ctx, now, { freq: 2700, q: 1.6, duration: 0.085, peak: 0.22, pitchHz: 460 });
       return;
     }
 
     // 'pick': crisp card snap + subtle chime
-    triggerPaperBrush(ctx, now, { freq: 2500, q: 2.4, duration: 0.055, peak: 0.09, pitchHz: 390 });
+    triggerPaperBrush(ctx, now, { freq: 2350, q: 1.7, duration: 0.06, peak: 0.2, pitchHz: 390 });
   } catch {}
 }
 
@@ -243,8 +248,8 @@ function playShuffleRitualSound() {
     const baseNow = ctx.currentTime;
 
     // 1. Cut & split crisp brush
-    triggerPaperBrush(ctx, baseNow + 0.14, { freq: 1950, q: 1.8, duration: 0.065, peak: 0.085 });
-    triggerPaperBrush(ctx, baseNow + 0.22, { freq: 2250, q: 1.8, duration: 0.065, peak: 0.085 });
+    triggerPaperBrush(ctx, baseNow + 0.14, { freq: 1950, q: 1.5, duration: 0.068, peak: 0.17 });
+    triggerPaperBrush(ctx, baseNow + 0.22, { freq: 2250, q: 1.5, duration: 0.068, peak: 0.17 });
 
     // 2. Crisp fast riffle bridge bursts
     for (let i = 0; i < 16; i += 1) {
@@ -252,9 +257,9 @@ function playShuffleRitualSound() {
       const alt = i % 2 === 0;
       triggerPaperBrush(ctx, t, {
         freq: alt ? 2450 + i * 42 : 2900 + i * 32,
-        q: 3.1,
-        duration: 0.02,
-        peak: 0.065,
+        q: 1.8,
+        duration: 0.024,
+        peak: 0.15,
         pitchHz: alt ? 320 + i * 10 : 360 + i * 10
       });
     }
@@ -264,9 +269,9 @@ function playShuffleRitualSound() {
       const t = baseNow + 0.68 + j * 0.036;
       triggerPaperBrush(ctx, t, {
         freq: 2050 + j * 280,
-        q: 2.2,
-        duration: 0.038,
-        peak: 0.058,
+        q: 1.6,
+        duration: 0.042,
+        peak: 0.14,
         pitchHz: 490 + j * 60
       });
     }
