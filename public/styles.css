@@ -69,16 +69,16 @@ button, input, select, textarea {
 .sanctuary-photo-layer {
   position: absolute;
   inset: 0;
-  background: url('./sanctuary-crimson-bg.jpg') center 92% / cover no-repeat;
-  filter: contrast(1.04) brightness(0.96);
+  background: url('./sanctuary-crimson-bg.jpg') center top / cover no-repeat;
+  filter: contrast(1.03) brightness(0.95);
 }
 
 .sanctuary-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 66% 48% at 50% 44%, rgba(218, 174, 96, 0.07), transparent 72%),
-    linear-gradient(180deg, rgba(10, 4, 5, 0.82) 0%, rgba(10, 4, 5, 0.24) 22%, rgba(10, 4, 5, 0.05) 68%, rgba(8, 3, 4, 0.56) 100%);
+    radial-gradient(ellipse 68% 46% at 50% 42%, rgba(218, 174, 96, 0.05), transparent 74%),
+    linear-gradient(180deg, rgba(10, 4, 5, 0.72) 0%, rgba(10, 4, 5, 0.22) 26%, rgba(10, 4, 5, 0.04) 68%, rgba(8, 3, 4, 0.52) 100%);
 }
 
 .sanctuary-candle-glow {
@@ -117,7 +117,7 @@ button, input, select, textarea {
   z-index: 1;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 14px 22px 54px;
+  padding: 12px 22px 44px;
 }
 
 /* Topbar */
@@ -126,8 +126,13 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--brass-soft);
+  padding: 8px 16px;
+  margin-bottom: 10px;
+  background: rgba(20, 10, 9, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 182, 102, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
   flex-wrap: wrap;
 }
 
@@ -701,24 +706,41 @@ input:focus, select:focus {
   border-color: var(--brass);
 }
 
-/* 60fps Centered Golden Horizon Fan Deck */
+/* 60fps Centered Golden Horizon Fan Deck sitting cleanly on table top */
 .fan-tray {
   position: relative;
-  max-width: 880px;
-  margin: 4px auto -22px;
+  max-width: 840px;
+  margin: 14px auto 12px;
   padding-top: 2px;
+  z-index: 5;
+}
+
+.fan-top-pill {
+  position: relative;
+  z-index: 8;
+  width: fit-content;
+  margin: 0 auto 4px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(22, 11, 11, 0.9);
+  border: 1px solid rgba(224, 182, 102, 0.42);
+  color: var(--ink-ivory);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
 }
 
 .fan-horizon-rim {
   position: absolute;
   left: 4%;
   right: 4%;
-  top: 26px;
-  height: 148px;
+  top: 40px;
+  height: 128px;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border-top: 1.5px solid rgba(250, 220, 148, 0.72);
-  box-shadow: 0 -10px 30px rgba(224, 182, 98, 0.25);
-  background: radial-gradient(ellipse 68% 72% at 50% 22%, rgba(228, 186, 102, 0.24), rgba(140, 32, 34, 0.12) 58%, transparent 78%);
+  border-top: 1.5px solid rgba(250, 220, 148, 0.68);
+  box-shadow: 0 -10px 26px rgba(224, 182, 98, 0.2);
+  background: radial-gradient(ellipse 68% 72% at 50% 22%, rgba(228, 186, 102, 0.2), rgba(140, 32, 34, 0.1) 58%, transparent 78%);
   pointer-events: none;
   z-index: 0;
 }
@@ -727,9 +749,9 @@ input:focus, select:focus {
   position: absolute;
   left: 2%;
   right: 2%;
-  top: 12px;
+  top: 26px;
   width: 96%;
-  height: 170px;
+  height: 145px;
   pointer-events: none;
   z-index: 1;
 }
@@ -738,8 +760,8 @@ input:focus, select:focus {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 18px;
-  height: 112px;
+  top: 30px;
+  height: 100px;
   background: radial-gradient(ellipse at 50% 35%, rgba(236, 194, 110, 0.34), rgba(168, 48, 42, 0.12) 48%, transparent 74%);
   filter: blur(12px);
   pointer-events: none;
@@ -795,7 +817,7 @@ input:focus, select:focus {
 .deck-fan {
   position: relative;
   width: 100%;
-  height: 176px;
+  height: 148px;
   overflow: visible;
   user-select: none;
   z-index: 2;
@@ -806,9 +828,9 @@ input:focus, select:focus {
 .fan-card {
   position: absolute;
   left: 0;
-  top: 10px;
-  width: 72px;
-  height: 118px;
+  top: 6px;
+  width: 68px;
+  height: 110px;
   padding: 0;
   border: 1px solid rgba(238, 214, 154, 0.72);
   border-radius: 7px;
@@ -884,14 +906,30 @@ input:focus, select:focus {
   filter: drop-shadow(0 0 12px rgba(244, 206, 120, 0.35));
 }
 
-/* 3D Perspective Sacred Velvet Altar Mat resting on wooden table */
+/* 3D Perspective Sacred Crimson Velvet Mat resting flat on rosewood table */
 .velvet-mat {
   position: relative;
   z-index: 3;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 20px 28px 22px;
-  perspective: 1050px;
+  max-width: 790px;
+  margin: 18px auto 0;
+  padding: 22px 34px 20px;
+  perspective: 1150px;
+}
+
+.spread-mat-ribbon {
+  position: relative;
+  z-index: 6;
+  width: fit-content;
+  margin: -34px auto 12px;
+  padding: 5px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(34, 14, 14, 0.96), rgba(18, 7, 8, 0.98));
+  border: 1px solid rgba(232, 192, 112, 0.56);
+  color: var(--brass-bright);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
 }
 
 .velvet-surface {
@@ -901,14 +939,14 @@ input:focus, select:focus {
   pointer-events: none;
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(92, 18, 28, 0.94), rgba(48, 8, 14, 0.97) 62%, rgba(26, 4, 8, 0.99) 100%),
+    radial-gradient(ellipse at 50% 42%, rgba(96, 18, 28, 0.95), rgba(50, 8, 14, 0.98) 62%, rgba(26, 4, 8, 0.99) 100%),
     repeating-linear-gradient(45deg, rgba(255, 224, 186, 0.015) 0 1px, transparent 1px 4px);
-  border: 1.5px solid rgba(228, 188, 108, 0.58);
+  border: 1.5px solid rgba(228, 188, 108, 0.62);
   box-shadow:
     inset 0 0 60px rgba(0, 0, 0, 0.68),
-    0 24px 48px rgba(0, 0, 0, 0.9),
-    0 0 42px rgba(176, 46, 46, 0.18);
-  transform: rotateX(18deg);
+    0 22px 46px rgba(0, 0, 0, 0.9),
+    0 0 38px rgba(176, 46, 46, 0.16);
+  transform: rotateX(15deg);
   transform-origin: 50% 10%;
 }
 
@@ -937,7 +975,7 @@ input:focus, select:focus {
 
 .spread-board[data-spread="three-card"],
 .spread-board[data-spread="problem-solve"] {
-  grid-template-columns: repeat(3, minmax(124px, 146px));
+  grid-template-columns: repeat(3, minmax(156px, 192px));
   justify-content: center;
 }
 
@@ -981,13 +1019,31 @@ input:focus, select:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+}
+
+.slot-top-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(18, 7, 8, 0.88);
+  border: 1px solid rgba(228, 188, 108, 0.38);
+  color: var(--ink-ivory);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+}
+
+.slot-top-pill.is-next {
+  border-color: rgba(244, 206, 120, 0.78);
+  color: var(--brass-bright);
 }
 
 .card-slot {
   width: 100%;
   aspect-ratio: 47 / 80;
-  max-width: 146px;
+  max-width: 134px;
   perspective: 1100px;
 }
 
@@ -2134,6 +2190,17 @@ input:focus, select:focus {
 
   .velvet-mat {
     padding: 18px 10px 22px;
+  }
+
+  .slot-top-pill {
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+
+  .sanctuary-photo-layer {
+    filter: contrast(1.06) brightness(0.76);
   }
 
   .velvet-surface {

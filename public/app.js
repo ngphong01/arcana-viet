@@ -943,26 +943,26 @@ function layoutFanDeck({ applyTransform = true } = {}) {
     return;
   }
 
-  const containerWidth = Math.max(320, el.deckFan.clientWidth || 880);
-  const cardWidth = containerWidth < 860 ? 58 : 72;
+  const containerWidth = Math.max(320, el.deckFan.clientWidth || 840);
+  const cardWidth = containerWidth < 860 ? 56 : 68;
   const sideMargin = 14;
   const usableSpan = Math.max(200, containerWidth - cardWidth - sideMargin * 2);
   const total = state.fanButtons.length;
-  const maxAngle = containerWidth < 860 ? 18 : 24;
+  const maxAngle = containerWidth < 860 ? 16 : 21;
 
   for (const entry of state.fanButtons) {
     const { btn, index } = entry;
     const t = total > 1 ? index / (total - 1) : 0.5;
     const norm = t * 2 - 1;
     const x = sideMargin + t * usableSpan;
-    const y = norm * norm * 50 + 4;
+    const y = norm * norm * 28 + 2;
     const angle = norm * maxAngle;
 
     btn.style.width = `${cardWidth}px`;
-    btn.style.height = `${Math.round(cardWidth * 1.65)}px`;
+    btn.style.height = `${Math.round(cardWidth * 1.62)}px`;
     btn.style.zIndex = String(index + 1);
     const restTransform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg)`;
-    const hoverTransform = `translate3d(${x.toFixed(1)}px, ${(y - 24).toFixed(1)}px, 0) rotate(${(angle * 0.18).toFixed(2)}deg) scale(1.16)`;
+    const hoverTransform = `translate3d(${x.toFixed(1)}px, ${(y - 18).toFixed(1)}px, 0) rotate(${(angle * 0.16).toFixed(2)}deg) scale(1.15)`;
     btn.dataset.restTransform = restTransform;
     btn.dataset.hoverTransform = hoverTransform;
     if (applyTransform) btn.style.transform = restTransform;
@@ -1067,6 +1067,11 @@ function renderSpreadBoard() {
     wrap.className = 'slot-wrap';
     wrap.dataset.pos = String(idx);
 
+    const topPill = document.createElement('div');
+    topPill.className = `slot-top-pill ${isNextSlot ? 'is-next' : ''}`;
+    topPill.textContent = `${idx + 1} · ${pos.title}`;
+    wrap.appendChild(topPill);
+
     const slot = document.createElement('div');
     slot.className = 'card-slot';
 
@@ -1079,7 +1084,7 @@ function renderSpreadBoard() {
 
       const label = document.createElement('div');
       label.className = `slot-label ${isNextSlot ? 'is-next' : ''}`;
-      label.innerHTML = `<strong>${escapeHtml(pos.title)}</strong>${isNextSlot ? '<br>(Chờ rút)' : ''}`;
+      label.textContent = isNextSlot ? 'Chờ rút từ bộ 78 lá' : 'Chưa rút';
       wrap.appendChild(label);
     } else {
       const card = state.cardById.get(picked.cardId);
@@ -1095,17 +1100,22 @@ function renderSpreadBoard() {
         picked.flipped = !picked.flipped;
         playCardTone('flip');
         card3d.classList.toggle('is-flipped', picked.flipped);
-        if (picked.flipped && card && !wrap.querySelector('.slot-meta')) {
-          const meta = document.createElement('div');
-          meta.className = 'slot-meta';
-          meta.innerHTML = `
-            <strong>${escapeHtml(card.nameVi)}</strong>
-            <span class="orient-badge ${picked.reversed ? 'is-rev' : 'is-up'}">
-              ${picked.reversed ? 'Lá Ngược' : 'Lá Xuôi'}
-            </span>
-          `;
-          wrap.appendChild(meta);
-        } else if (!picked.flipped) {
+        const promptRow = wrap.querySelector('.slot-label');
+        if (picked.flipped && card) {
+          if (promptRow) promptRow.classList.add('hidden');
+          if (!wrap.querySelector('.slot-meta')) {
+            const meta = document.createElement('div');
+            meta.className = 'slot-meta';
+            meta.innerHTML = `
+              <strong>${escapeHtml(card.nameVi)}</strong>
+              <span class="orient-badge ${picked.reversed ? 'is-rev' : 'is-up'}">
+                ${picked.reversed ? 'Lá Ngược' : 'Lá Xuôi'}
+              </span>
+            `;
+            wrap.appendChild(meta);
+          }
+        } else {
+          if (promptRow) promptRow.classList.remove('hidden');
           wrap.querySelector('.slot-meta')?.remove();
         }
         updateStageControls();
@@ -1113,10 +1123,10 @@ function renderSpreadBoard() {
       slot.appendChild(card3d);
       wrap.appendChild(slot);
 
-      const label = document.createElement('div');
-      label.className = 'slot-label';
-      label.textContent = pos.title;
-      wrap.appendChild(label);
+      const promptRow = document.createElement('div');
+      promptRow.className = `slot-label is-next${picked.flipped ? ' hidden' : ''}`;
+      promptRow.textContent = `Nhấp để lật lá thứ ${idx + 1}`;
+      wrap.appendChild(promptRow);
 
       if (picked.flipped && card) {
         const meta = document.createElement('div');
@@ -1147,6 +1157,11 @@ function updateStageControls() {
   el.flipAllBtn.classList.toggle('hidden', !allPicked || allFlipped);
   el.interpretBtn.classList.toggle('hidden', !allFlipped);
   el.resetReadingBtn.classList.toggle('hidden', count === 0);
+
+  const ribbon = document.getElementById('spreadMatRibbon');
+  if (ribbon) {
+    ribbon.textContent = `✦ ${spread.name} · Đã rút ${count}/${target} lá ✦`;
+  }
 
   if (!allPicked) {
     el.stageEyebrow.textContent = 'BÀN TRẢI BÀI — RÚT LÁ TIẾP THEO';
