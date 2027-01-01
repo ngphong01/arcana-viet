@@ -138,18 +138,30 @@ button, input, select, textarea {
 }
 
 .brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   color: var(--brass);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 32% 28%, rgba(44, 33, 22, 0.94), rgba(13, 10, 8, 0.98));
+  border: 1px solid rgba(232, 199, 128, 0.36);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.62), inset 0 0 10px rgba(212, 174, 98, 0.14);
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.05;
+  letter-spacing: 0.025em;
+  line-height: 1.04;
+  background: linear-gradient(180deg, #fcf1d4 0%, #e4c279 58%, #b88b3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.72));
 }
 
 .brand-sub {
@@ -811,15 +823,15 @@ input:focus, select:focus {
 }
 
 .fan-card.is-shuffling {
-  transition: transform 0.19s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
   transition-delay: var(--shuffle-delay, 0ms);
-  border-color: rgba(245, 217, 150, 0.72);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.78), 0 0 12px rgba(212, 174, 98, 0.22);
+  pointer-events: none;
 }
 
 .fan-card.is-fanning {
-  transition: transform 0.32s cubic-bezier(0.18, 0.92, 0.24, 1), opacity 0.18s ease;
+  transition: transform 0.3s cubic-bezier(0.18, 0.92, 0.24, 1), opacity 0.16s ease;
   transition-delay: var(--fan-delay, 0ms);
+  pointer-events: none;
 }
 
 .deck-fan.is-mobile-shuffling .fan-card {
@@ -1106,6 +1118,12 @@ input:focus, select:focus {
   margin: 28px auto 0;
   display: grid;
   gap: 20px;
+  transition: opacity 0.2s ease;
+}
+
+.reading-result.is-fading {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .reading-part-card {

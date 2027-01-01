@@ -685,6 +685,10 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function nextFrame() {
+  return new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 async function shuffleNewDeck({ animate = false } = {}) {
   if (state.isShuffling) return;
 
@@ -703,6 +707,7 @@ async function shuffleNewDeck({ animate = false } = {}) {
     state.currentReading = null;
     state.currentSavedId = null;
     el.readingResult.classList.add('hidden');
+    el.readingResult.classList.remove('is-fading');
     el.readingResult.innerHTML = '';
     buildFanDeckDom();
     layoutFanDeck();
@@ -714,6 +719,7 @@ async function shuffleNewDeck({ animate = false } = {}) {
   state.isShuffling = true;
   el.shuffleDeckBtn.disabled = true;
   el.quickDrawBtn.disabled = true;
+  el.resetReadingBtn.disabled = true;
   el.shuffleDeckBtn.textContent = 'Đang xào bài...';
   el.stageEyebrow.textContent = 'NGHI THỨC XÀO BÀI';
   el.stageStatus.textContent = 'Đang tụ năng lượng, tách bài và tráo 78 lá...';
@@ -722,6 +728,7 @@ async function shuffleNewDeck({ animate = false } = {}) {
   state.currentReading = null;
   state.currentSavedId = null;
   el.readingResult.classList.add('hidden');
+  el.readingResult.classList.remove('is-fading');
   el.readingResult.innerHTML = '';
   el.fanTray.classList.remove('hidden');
   renderSpreadBoard();
@@ -737,56 +744,52 @@ async function shuffleNewDeck({ animate = false } = {}) {
   const centerX = Math.max(120, ((el.deckFan.clientWidth || 1000) - 68) / 2);
 
   if (!isMobile) {
-    // Phase 1: Thu nhanh ve tam (muot, khong khuc khuyu)
+    // Nhịp 1: Thu gọn 78 lá vào tâm (chỉ đổi transform/opacity trên GPU)
     for (const entry of state.fanButtons) {
       const distFromMid = Math.abs(entry.index - 38.5);
-      const jitter = ((entry.index % 7) - 3) * 1.1;
+      const jitter = ((entry.index % 7) - 3) * 0.9;
       entry.btn.classList.remove('is-picked', 'is-fanning');
       entry.btn.classList.add('is-shuffling');
-      entry.btn.disabled = true;
-      entry.btn.style.setProperty('--shuffle-delay', `${Math.round(distFromMid * 1.2)}ms`);
-      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 30px, 0) rotate(${jitter.toFixed(1)}deg)`;
+      entry.btn.disabled = false;
+      entry.btn.style.setProperty('--shuffle-delay', `${Math.round(distFromMid * 0.85)}ms`);
+      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 28px, 0) rotate(${jitter.toFixed(1)}deg)`;
     }
-    await sleep(175);
+    await sleep(190);
 
-    // Phase 2: Tach doi 2 nua trai / phai gon ngot
+    // Nhịp 2: Tách đôi 2 nửa trái / phải cân đối
     for (const entry of state.fanButtons) {
       const isLeft = entry.index < 39;
       const depthIdx = isLeft ? entry.index : 77 - entry.index;
-      const offsetX = isLeft ? centerX - 124 - (depthIdx % 4) * 1.4 : centerX + 124 + (depthIdx % 4) * 1.4;
-      const tilt = isLeft ? -15 : 15;
-      entry.btn.style.setProperty('--shuffle-delay', `${Math.round((38 - depthIdx) * 1.1)}ms`);
+      const offsetX = isLeft ? centerX - 108 - (depthIdx % 4) * 1.2 : centerX + 108 + (depthIdx % 4) * 1.2;
+      const tilt = isLeft ? -13 : 13;
+      entry.btn.style.setProperty('--shuffle-delay', `${Math.round((38 - depthIdx) * 0.7)}ms`);
       entry.btn.style.zIndex = String(entry.index + 1);
-      entry.btn.style.transform = `translate3d(${offsetX.toFixed(1)}px, 14px, 0) rotate(${tilt}deg) scale(1.03)`;
+      entry.btn.style.transform = `translate3d(${offsetX.toFixed(1)}px, 14px, 0) rotate(${tilt}deg) scale(1.02)`;
     }
-    await sleep(160);
+    await sleep(185);
 
-    // Phase 3: Thac riffle dan xen muot lien mach vao tam
+    // Nhịp 3: Đan xen vào tâm rồi xếp gọn chồng bài chuẩn bị xòe
     for (const entry of state.fanButtons) {
       const isLeft = entry.index < 39;
       const order = isLeft ? entry.index : 77 - entry.index;
-      const weaveX = centerX + (isLeft ? -5 : 5);
-      const arcDropY = 26 - (order % 6) * 2;
-      const tilt = isLeft ? -4 : 4;
-      entry.btn.style.setProperty('--shuffle-delay', `${Math.round(order * 4.2)}ms`);
+      const weaveX = centerX + (isLeft ? -4 : 4);
+      const arcDropY = 26 - (order % 5) * 1.8;
+      const tilt = isLeft ? -3.2 : 3.2;
+      entry.btn.style.setProperty('--shuffle-delay', `${Math.round(order * 1.65)}ms`);
       entry.btn.style.zIndex = String((order * 2) + (isLeft ? 1 : 2));
       entry.btn.style.transform = `translate3d(${weaveX.toFixed(1)}px, ${arcDropY.toFixed(1)}px, 0) rotate(${tilt}deg)`;
     }
-    await sleep(310);
+    await sleep(225);
 
-    // Phase 4: Nhip chot xap nhanh
     for (const entry of state.fanButtons) {
       entry.btn.style.setProperty('--shuffle-delay', '0ms');
-      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 28px, 0) rotate(0deg) scale(1.04)`;
+      entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 28px, 0) rotate(0deg)`;
     }
-    await sleep(125);
-    for (const entry of state.fanButtons) {
-      entry.btn.style.removeProperty('--shuffle-delay');
-    }
+    await sleep(110);
   } else {
     el.stageStatus.textContent = 'Đang tráo 78 lá trên quỹ đạo Ngân Hà...';
     el.deckFan.classList.add('is-mobile-shuffling');
-    await sleep(460);
+    await sleep(420);
     el.deckFan.classList.remove('is-mobile-shuffling');
   }
 
@@ -794,38 +797,56 @@ async function shuffleNewDeck({ animate = false } = {}) {
     const data = await shufflePromise;
     state.shuffledDeck = data.deck;
     buildFanDeckDom();
-    layoutFanDeck();
 
     if (!isMobile) {
-      // Phase 5: Xoe canh cung Ngan Ha doi xung muot
-      const finalTransforms = state.fanButtons.map((entry) => entry.btn.dataset.restTransform);
+      layoutFanDeck({ applyTransform: false });
       for (const entry of state.fanButtons) {
         const spreadDist = Math.abs(entry.index - 38.5);
+        entry.btn.classList.remove('is-shuffling');
         entry.btn.classList.add('is-fanning');
-        entry.btn.style.setProperty('--fan-delay', `${Math.round(spreadDist * 3.1)}ms`);
+        entry.btn.style.removeProperty('--shuffle-delay');
+        entry.btn.style.setProperty('--fan-delay', `${Math.round(spreadDist * 2.1)}ms`);
         entry.btn.style.transform = `translate3d(${centerX.toFixed(1)}px, 28px, 0) rotate(0deg)`;
       }
-      void el.deckFan.offsetWidth;
-      state.fanButtons.forEach((entry, idx) => {
-        if (finalTransforms[idx]) entry.btn.style.transform = finalTransforms[idx];
-      });
+      await nextFrame();
+      await nextFrame();
+      for (const entry of state.fanButtons) {
+        if (entry.btn.dataset.restTransform) {
+          entry.btn.style.transform = entry.btn.dataset.restTransform;
+        }
+      }
       await sleep(340);
       for (const entry of state.fanButtons) {
-        entry.btn.classList.remove('is-fanning', 'is-shuffling');
+        entry.btn.classList.remove('is-fanning');
         entry.btn.style.removeProperty('--fan-delay');
       }
+    } else {
+      layoutFanDeck();
     }
   } finally {
     el.shuffleVortex.classList.remove('is-active');
     state.isShuffling = false;
     el.shuffleDeckBtn.disabled = false;
     el.quickDrawBtn.disabled = false;
+    el.resetReadingBtn.disabled = false;
     el.shuffleDeckBtn.textContent = 'Xào lại bộ bài';
     updateStageControls();
   }
 }
 
 function buildFanDeckDom() {
+  if (state.fanButtons.length === state.shuffledDeck.length && state.fanButtons.length > 0) {
+    state.shuffledDeck.forEach((item, index) => {
+      const entry = state.fanButtons[index];
+      entry.item = item;
+      entry.btn.dataset.cardId = item.cardId;
+      entry.btn.dataset.deckIdx = String(index);
+      entry.btn.disabled = false;
+      entry.btn.classList.remove('is-picked', 'is-centered');
+    });
+    return;
+  }
+
   const backSvg = renderCardBackSvg();
   const frag = document.createDocumentFragment();
   state.fanButtons = [];
@@ -839,9 +860,10 @@ function buildFanDeckDom() {
     btn.style.setProperty('--idx', String(index));
     btn.setAttribute('aria-label', `Lá bài úp số ${index + 1}`);
     btn.innerHTML = backSvg;
-    btn.addEventListener('click', () => pickCardFromFan(item, btn));
+    const entry = { btn, item, index };
+    btn.addEventListener('click', () => pickCardFromFan(entry.item, btn));
     frag.appendChild(btn);
-    state.fanButtons.push({ btn, item, index });
+    state.fanButtons.push(entry);
   });
 
   el.deckFan.innerHTML = '';
@@ -902,7 +924,7 @@ function updateMobileGalacticArc(silent = false) {
   }
 }
 
-function layoutFanDeck() {
+function layoutFanDeck({ applyTransform = true } = {}) {
   if (!state.fanButtons.length) return;
   const isMobile = window.innerWidth <= 700;
   if (isMobile) {
@@ -910,7 +932,7 @@ function layoutFanDeck() {
       entry.btn.style.width = '';
       entry.btn.style.height = '';
       entry.btn.style.zIndex = '';
-      entry.btn.style.transform = '';
+      if (applyTransform) entry.btn.style.transform = '';
       entry.btn.classList.remove('is-centered');
     }
     const maxScroll = Math.max(0, el.deckFan.scrollWidth - el.deckFan.clientWidth);
@@ -943,7 +965,7 @@ function layoutFanDeck() {
     const hoverTransform = `translate3d(${x.toFixed(1)}px, ${(y - 24).toFixed(1)}px, 0) rotate(${(angle * 0.18).toFixed(2)}deg) scale(1.16)`;
     btn.dataset.restTransform = restTransform;
     btn.dataset.hoverTransform = hoverTransform;
-    btn.style.transform = restTransform;
+    if (applyTransform) btn.style.transform = restTransform;
 
     if (!btn.dataset.hoverBound) {
       btn.dataset.hoverBound = '1';
@@ -1427,9 +1449,13 @@ function renderReadingResult(reading, entryId = null) {
 
   const newBtn = document.getElementById('resultNewSpreadBtn');
   if (newBtn) {
-    newBtn.addEventListener('click', () => {
-      shuffleNewDeck({ animate: true });
+    newBtn.addEventListener('click', async () => {
+      if (state.isShuffling) return;
+      newBtn.disabled = true;
+      el.readingResult.classList.add('is-fading');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      await sleep(240);
+      await shuffleNewDeck({ animate: true });
     });
   }
 }
@@ -1673,7 +1699,7 @@ async function exportReadingAsImage(reading, toneText) {
 
   ctx.fillStyle = '#e5c47b';
   ctx.font = '600 16px "Be Vietnam Pro", sans-serif';
-  ctx.fillText(`ARCANA VIỆT · BỘ 78 LÁ RIDER-WAITE · ${toneText.toUpperCase()}`, 56, 72);
+  ctx.fillText(`NGUYỆT ẤN TAROT · BỘ 78 LÁ RIDER-WAITE · ${toneText.toUpperCase()}`, 56, 72);
 
   ctx.fillStyle = '#f5eee2';
   ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
@@ -2080,7 +2106,7 @@ function bindEvents() {
   if (el.exportBackupBtn) {
     el.exportBackupBtn.addEventListener('click', () => {
       const bundle = {
-        app: 'Arcana Việt',
+        app: 'Nguyệt Ấn Tarot',
         version: 1,
         exportedAt: new Date().toISOString(),
         tone: state.selectedTone,
@@ -2091,7 +2117,7 @@ function bindEvents() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `arcana-viet-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `nguyet-an-tarot-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });

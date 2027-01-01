@@ -116,7 +116,7 @@ test('HTTP server serves UI and full Tarot API flow', async () => {
     const homeRes = await fetch(`${base}/`);
     assert.equal(homeRes.status, 200);
     const html = await homeRes.text();
-    assert.ok(html.includes('Arcana Việt'));
+    assert.ok(html.includes('Nguyệt Ấn Tarot'));
 
     const drawRes = await fetch(`${base}/api/draw`, {
       method: 'POST',
