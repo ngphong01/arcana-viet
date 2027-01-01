@@ -1684,9 +1684,9 @@ async function exportReadingAsImage(reading, toneText) {
   const ctx = canvas.getContext('2d');
 
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#060811');
-  bg.addColorStop(0.55, '#0f162b');
-  bg.addColorStop(1, '#080b16');
+  bg.addColorStop(0, '#0a0405');
+  bg.addColorStop(0.55, '#2b0a10');
+  bg.addColorStop(1, '#110506');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 

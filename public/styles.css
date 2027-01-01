@@ -1,9 +1,9 @@
 :root {
-  --bg-void: #060811;
-  --bg-header: rgba(13, 16, 28, 0.84);
-  --bg-panel: rgba(17, 21, 35, 0.78);
-  --bg-mat: #12172c;
-  --bg-mat-deep: #090c18;
+  --bg-void: #090405;
+  --bg-header: rgba(20, 10, 10, 0.86);
+  --bg-panel: rgba(24, 12, 12, 0.82);
+  --bg-mat: #4c0e18;
+  --bg-mat-deep: #1e0508;
   --bg-paper: #f2e8d4;
   --ink-ivory: #eee5d5;
   --ink-muted: #9a9488;
@@ -56,29 +56,29 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-/* Photorealistic Nocturnal Obsidian Sanctuary Backdrop */
+/* Photorealistic Vietnamese Rosewood & Crimson Velvet Parlor Backdrop */
 .cosmos-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: #05070e;
+  background: #090405;
   overflow: hidden;
 }
 
 .sanctuary-photo-layer {
   position: absolute;
   inset: 0;
-  background: url('./sanctuary-bg.jpg') center 90% / cover no-repeat;
-  filter: contrast(1.04) brightness(0.95);
+  background: url('./sanctuary-crimson-bg.jpg') center 92% / cover no-repeat;
+  filter: contrast(1.04) brightness(0.96);
 }
 
 .sanctuary-vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 64% 48% at 50% 42%, rgba(218, 178, 98, 0.08), transparent 72%),
-    linear-gradient(180deg, rgba(5, 7, 14, 0.78) 0%, rgba(5, 7, 14, 0.24) 22%, rgba(5, 7, 14, 0.06) 68%, rgba(4, 5, 10, 0.54) 100%);
+    radial-gradient(ellipse 66% 48% at 50% 44%, rgba(218, 174, 96, 0.07), transparent 72%),
+    linear-gradient(180deg, rgba(10, 4, 5, 0.82) 0%, rgba(10, 4, 5, 0.24) 22%, rgba(10, 4, 5, 0.05) 68%, rgba(8, 3, 4, 0.56) 100%);
 }
 
 .sanctuary-candle-glow {
@@ -183,8 +183,8 @@ button, input, select, textarea {
 }
 
 .nav-btn {
-  background: rgba(18, 22, 36, 0.62);
-  border: 1px solid rgba(212, 174, 98, 0.18);
+  background: rgba(24, 12, 12, 0.66);
+  border: 1px solid rgba(212, 174, 98, 0.2);
   border-radius: 999px;
   padding: 6px 15px;
   cursor: pointer;
@@ -259,7 +259,7 @@ button, input, select, textarea {
   height: 34px;
   border-radius: 8px;
   border: 1px solid var(--line-subtle);
-  background: rgba(20, 24, 38, 0.78);
+  background: rgba(24, 12, 12, 0.8);
   color: var(--ink-muted);
   display: grid;
   place-items: center;
@@ -322,13 +322,13 @@ button, input, select, textarea {
   position: relative;
   max-width: 580px;
   margin: 6px auto 8px;
-  background: rgba(13, 17, 29, 0.78);
+  background: rgba(22, 11, 11, 0.8);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 174, 98, 0.34);
+  border: 1px solid rgba(224, 182, 102, 0.36);
   border-radius: 14px;
   padding: 10px 14px;
   box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.62),
+    0 18px 42px rgba(0, 0, 0, 0.66),
     inset 0 1px 0 rgba(244, 214, 146, 0.16);
 }
 
@@ -400,7 +400,7 @@ button, input, select, textarea {
   padding: 4px 10px;
   font-size: 11.5px;
   border-radius: 999px;
-  background: rgba(8, 10, 18, 0.75);
+  background: rgba(16, 8, 9, 0.82);
 }
 
 .ritual-options-drawer {
@@ -453,7 +453,7 @@ input[type="search"],
 input[type="password"],
 select {
   width: 100%;
-  background: rgba(8, 10, 18, 0.85);
+  background: rgba(16, 8, 9, 0.86);
   border: 1px solid var(--line-subtle);
   border-radius: 8px;
   padding: 9px 12px;
@@ -653,8 +653,8 @@ input:focus, select:focus {
   display: inline-block;
   padding: 5px 16px;
   border-radius: 999px;
-  background: rgba(12, 15, 25, 0.72);
-  border: 1px solid rgba(212, 174, 98, 0.22);
+  background: rgba(20, 9, 10, 0.78);
+  border: 1px solid rgba(224, 182, 102, 0.24);
   font-size: 12px;
   color: var(--ink-ivory);
   backdrop-filter: blur(6px);
@@ -692,7 +692,7 @@ input:focus, select:focus {
 }
 
 .btn-outline {
-  background: rgba(16, 20, 32, 0.8);
+  background: rgba(24, 12, 13, 0.84);
   color: var(--ink-ivory);
   border: 1px solid var(--brass-soft);
 }
@@ -718,7 +718,7 @@ input:focus, select:focus {
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   border-top: 1.5px solid rgba(250, 220, 148, 0.72);
   box-shadow: 0 -10px 30px rgba(224, 182, 98, 0.25);
-  background: radial-gradient(ellipse 68% 72% at 50% 22%, rgba(228, 186, 102, 0.24), rgba(20, 26, 48, 0.06) 58%, transparent 78%);
+  background: radial-gradient(ellipse 68% 72% at 50% 22%, rgba(228, 186, 102, 0.24), rgba(140, 32, 34, 0.12) 58%, transparent 78%);
   pointer-events: none;
   z-index: 0;
 }
@@ -740,7 +740,7 @@ input:focus, select:focus {
   right: 8%;
   top: 18px;
   height: 112px;
-  background: radial-gradient(ellipse at 50% 35%, rgba(236, 194, 110, 0.34), rgba(74, 96, 160, 0.08) 48%, transparent 74%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(236, 194, 110, 0.34), rgba(168, 48, 42, 0.12) 48%, transparent 74%);
   filter: blur(12px);
   pointer-events: none;
   z-index: 0;
@@ -901,13 +901,13 @@ input:focus, select:focus {
   pointer-events: none;
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(28, 40, 82, 0.92), rgba(10, 14, 30, 0.97)),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 4px);
-  border: 1.5px solid rgba(212, 174, 98, 0.55);
+    radial-gradient(ellipse at 50% 42%, rgba(92, 18, 28, 0.94), rgba(48, 8, 14, 0.97) 62%, rgba(26, 4, 8, 0.99) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 224, 186, 0.015) 0 1px, transparent 1px 4px);
+  border: 1.5px solid rgba(228, 188, 108, 0.58);
   box-shadow:
-    inset 0 0 56px rgba(0, 0, 0, 0.65),
-    0 24px 48px rgba(0, 0, 0, 0.88),
-    0 0 42px rgba(212, 174, 98, 0.14);
+    inset 0 0 60px rgba(0, 0, 0, 0.68),
+    0 24px 48px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(176, 46, 46, 0.18);
   transform: rotateX(18deg);
   transform-origin: 50% 10%;
 }
@@ -995,8 +995,8 @@ input:focus, select:focus {
   width: 100%;
   height: 100%;
   border-radius: 9px;
-  border: 1px solid rgba(212, 174, 98, 0.18);
-  background: rgba(8, 11, 22, 0.56);
+  border: 1px solid rgba(228, 188, 108, 0.24);
+  background: rgba(18, 6, 8, 0.56);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1127,7 +1127,7 @@ input:focus, select:focus {
 }
 
 .reading-part-card {
-  background: rgba(14, 18, 30, 0.84);
+  background: rgba(24, 12, 13, 0.86);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(212, 174, 98, 0.22);
   border-radius: 14px;
@@ -1276,7 +1276,7 @@ input:focus, select:focus {
 }
 
 .detail-card-panel {
-  background: rgba(14, 18, 30, 0.84);
+  background: rgba(24, 12, 13, 0.86);
   border: 1px solid rgba(238, 229, 213, 0.1);
   border-radius: 14px;
   padding: 20px;
@@ -1316,7 +1316,7 @@ input:focus, select:focus {
 }
 
 .reflection-box {
-  background: rgba(14, 18, 30, 0.88);
+  background: rgba(24, 12, 13, 0.9);
   border: 1px solid var(--brass-soft);
   border-radius: 14px;
   padding: 20px 24px;
@@ -1565,7 +1565,7 @@ input:focus, select:focus {
 }
 
 .filter-btn {
-  background: rgba(16, 20, 32, 0.72);
+  background: rgba(24, 12, 13, 0.78);
   border: 1px solid var(--line-subtle);
   border-radius: 999px;
   padding: 6px 12px;
@@ -1587,7 +1587,7 @@ input:focus, select:focus {
 }
 
 .lib-card {
-  background: rgba(15, 19, 32, 0.6);
+  background: rgba(22, 11, 12, 0.68);
   border: 1px solid rgba(238, 229, 213, 0.08);
   border-radius: 10px;
   padding: 8px;
@@ -1687,7 +1687,7 @@ input:focus, select:focus {
 }
 
 .j-stat-card {
-  background: rgba(15, 19, 32, 0.78);
+  background: rgba(24, 12, 13, 0.82);
   border: 1px solid var(--line-subtle);
   border-radius: 10px;
   padding: 13px 16px;
@@ -1722,7 +1722,7 @@ input:focus, select:focus {
 .journal-list { display: grid; gap: 14px; }
 
 .journal-item {
-  background: rgba(14, 18, 30, 0.78);
+  background: rgba(24, 12, 13, 0.82);
   border: 1px solid var(--line-subtle);
   border-radius: 12px;
   padding: 16px 18px;
@@ -1774,7 +1774,7 @@ input:focus, select:focus {
 }
 
 .engine-section-box {
-  background: rgba(15, 19, 32, 0.78);
+  background: rgba(24, 12, 13, 0.82);
   border: 1px solid var(--line-subtle);
   border-radius: 12px;
   padding: 18px;
@@ -1794,7 +1794,7 @@ input:focus, select:focus {
 }
 
 .tone-card {
-  background: rgba(9, 12, 22, 0.72);
+  background: rgba(16, 8, 9, 0.78);
   border: 1px solid var(--line-subtle);
   border-radius: 10px;
   padding: 14px;
@@ -1833,7 +1833,7 @@ input:focus, select:focus {
 }
 
 .engine-layer-card {
-  background: rgba(15, 19, 32, 0.72);
+  background: rgba(24, 12, 13, 0.78);
   border: 1px solid var(--line-subtle);
   border-radius: 10px;
   padding: 14px 16px;
@@ -1859,7 +1859,7 @@ input:focus, select:focus {
 }
 
 .engine-backup-box {
-  background: rgba(15, 19, 32, 0.78);
+  background: rgba(24, 12, 13, 0.82);
   border: 1px solid var(--line-subtle);
   border-radius: 12px;
   padding: 16px;
@@ -1894,7 +1894,7 @@ input:focus, select:focus {
 
 .profile-preview-box {
   margin-top: 16px;
-  background: rgba(8, 11, 20, 0.85);
+  background: rgba(16, 8, 9, 0.88);
   border: 1px solid var(--line-subtle);
   border-radius: 10px;
   padding: 12px 14px;
@@ -1926,7 +1926,7 @@ input:focus, select:focus {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 8, 16, 0.84);
+  background: rgba(10, 4, 5, 0.86);
   backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
@@ -1935,7 +1935,7 @@ input:focus, select:focus {
 }
 
 .modal-panel {
-  background: #131726;
+  background: #190c0d;
   border: 1px solid var(--brass-soft);
   border-radius: 12px;
   width: min(780px, 100%);
