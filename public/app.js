@@ -789,19 +789,19 @@ function layoutFanDeck() {
     return;
   }
 
-  const containerWidth = Math.max(320, el.deckFan.clientWidth || 780);
-  const cardWidth = containerWidth < 860 ? 58 : 68;
-  const sideMargin = 16;
+  const containerWidth = Math.max(320, el.deckFan.clientWidth || 880);
+  const cardWidth = containerWidth < 860 ? 58 : 72;
+  const sideMargin = 14;
   const usableSpan = Math.max(200, containerWidth - cardWidth - sideMargin * 2);
   const total = state.fanButtons.length;
-  const maxAngle = containerWidth < 860 ? 18 : 22;
+  const maxAngle = containerWidth < 860 ? 18 : 24;
 
   for (const entry of state.fanButtons) {
     const { btn, index } = entry;
     const t = total > 1 ? index / (total - 1) : 0.5;
     const norm = t * 2 - 1;
     const x = sideMargin + t * usableSpan;
-    const y = norm * norm * 42 + 4;
+    const y = norm * norm * 50 + 4;
     const angle = norm * maxAngle;
 
     btn.style.width = `${cardWidth}px`;
@@ -998,11 +998,11 @@ function updateStageControls() {
     el.stageEyebrow.textContent = 'BÀN TRẢI BÀI — RÚT LÁ TIẾP THEO';
     const isMobile = window.innerWidth <= 700;
     el.stageStatus.textContent = isMobile
-      ? `Vị trí "${spread.positions[count].title}" · Đã rút ${count} / ${target} · Vuốt cung ngân hà & chạm bốc lá`
-      : `Chọn lá tiếp theo cho vị trí "${spread.positions[count].title}" · Đã rút ${count} / ${target} lá · Di chuột để soi lá, chạm để rút bài`;
+      ? `Vị trí "${spread.positions[count].title}" · Đã rút ${count}/${target} lá`
+      : `Vị trí "${spread.positions[count].title}" · Đã rút ${count}/${target} lá · Rê chuột để soi & chạm để rút`;
   } else if (!allFlipped) {
     el.stageEyebrow.textContent = 'ĐÃ RÚT ĐỦ BÀI — LẬT MỞ LÁ';
-    el.stageStatus.textContent = 'Chạm vào từng lá bài để lật mở hoặc bấm "Lật tất cả lá"';
+    el.stageStatus.textContent = 'Chạm từng lá để lật mở hoặc bấm "Lật tất cả lá"';
   } else if (!state.currentReading) {
     el.stageEyebrow.textContent = 'SẴN SÀNG LUẬN GIẢI';
     el.stageStatus.textContent = 'Bấm "Mở lời luận giải" để xem phân tích 5 phần chuyên sâu';

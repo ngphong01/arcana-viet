@@ -69,7 +69,7 @@ button, input, select, textarea {
 .sanctuary-photo-layer {
   position: absolute;
   inset: 0;
-  background: url('./sanctuary-bg.jpg') center bottom / cover no-repeat;
+  background: url('./sanctuary-bg.jpg') center 90% / cover no-repeat;
   filter: contrast(1.04) brightness(0.95);
 }
 
@@ -599,12 +599,21 @@ input:focus, select:focus {
 .table-toolbar {
   position: relative;
   z-index: 4;
-  max-width: 840px;
+  max-width: 760px;
   margin: 12px auto 0;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.toolbar-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .table-actions-left,
@@ -612,6 +621,7 @@ input:focus, select:focus {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .stage-center-status {
@@ -682,9 +692,9 @@ input:focus, select:focus {
 /* 60fps Centered Golden Horizon Fan Deck */
 .fan-tray {
   position: relative;
-  max-width: 780px;
-  margin: 6px auto -18px;
-  padding-top: 4px;
+  max-width: 880px;
+  margin: 4px auto -22px;
+  padding-top: 2px;
 }
 
 .fan-horizon-rim {
@@ -784,19 +794,19 @@ input:focus, select:focus {
 .fan-card {
   position: absolute;
   left: 0;
-  top: 12px;
-  width: 68px;
-  height: 112px;
+  top: 10px;
+  width: 72px;
+  height: 118px;
   padding: 0;
-  border: 1px solid rgba(231, 207, 152, 0.56);
-  border-radius: 6px;
+  border: 1px solid rgba(238, 214, 154, 0.72);
+  border-radius: 7px;
   background: #140f0c;
   cursor: pointer;
   overflow: hidden;
   transform-origin: center bottom;
   will-change: transform, opacity;
   backface-visibility: hidden;
-  box-shadow: -3px 8px 18px rgba(0, 0, 0, 0.72);
+  box-shadow: -3px 8px 16px rgba(0, 0, 0, 0.82), inset 0 0 0 0.5px rgba(255, 232, 178, 0.24);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, opacity 0.18s ease, box-shadow 0.18s ease;
 }
 
